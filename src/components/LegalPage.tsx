@@ -1,0 +1,3 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+export default function LegalPage({title,children}:{title:string;children:ReactNode}){return <main className="min-h-screen bg-cream px-4 py-10 text-ink sm:px-8"><article className="mx-auto max-w-3xl rounded-3xl bg-white p-6 shadow-card sm:p-10"><Link href="/" className="text-sm text-royal-700">← Back to Lumé</Link><h1 className="mt-5 font-display text-4xl sm:text-5xl">{title}</h1><p className="mt-2 text-sm text-ink/60">Prototype policy · Draft for operator review</p><div className="mt-8 space-y-5 text-sm leading-relaxed sm:text-base">{children}</div><Link href="/" className="btn-outline mt-8 px-5 py-3">Return home</Link></article></main>}

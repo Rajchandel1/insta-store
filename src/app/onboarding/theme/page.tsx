@@ -1,14 +1,18 @@
 "use client";
+import AsyncButton from "@/components/AsyncButton";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { loadStore, saveStore, type Theme, type Store } from "@/lib/store";
 import StoreTemplate from "@/components/StoreTemplate";
 import ThemePicker from "@/components/ThemePicker";
+import PageLoading from "@/components/PageLoading";
+import { previewStore } from "@/lib/preview";
 import HeroImageEditor from "@/components/HeroImageEditor";
 
 
 export default function ThemeStep() {
   const router = useRouter();
+  const [pending,startTransition] = useTransition();
   const [store, setStore] = useState<Store | null>(null);
   const [selected, setSelected] = useState<Theme>("coquette");
 
@@ -20,17 +24,17 @@ export default function ThemeStep() {
     setSelected(s.theme || "coquette");
   }, [router]);
 
-  function next() {
+  async function next() {
     if (!store) return;
-    saveStore({ ...store, theme: selected });
-    router.push("/onboarding/live");
+    if (!await saveStore({ ...store, theme: selected, published: true })) return;
+    startTransition(()=>router.push("/onboarding/live"));
   }
 
-  if (!store) return null;
-  const preview: Store = { ...store, theme: selected };
+  if (!store) return <PageLoading/>;
+  const preview = previewStore({ ...store, theme: selected, published: true });
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+    <div className="space-y-10">
       <div className="animate-fade-up">
         <span className="chip mb-4"><span className="h-1.5 w-1.5 rounded-full bg-royal-500" /> Almost there</span>
         <h1 className="font-display text-4xl leading-tight sm:text-5xl">
@@ -44,20 +48,13 @@ export default function ThemeStep() {
         <div className="mt-6"><ThemePicker store={store} value={selected} onSelect={setSelected}/></div>
 
         <div className="mt-8 flex items-center justify-between">
-          <button onClick={() => router.back()} className="btn-ghost px-4 py-2 text-sm">← Back</button>
-          <button onClick={next} className="btn-primary px-6 py-3">Launch my store →</button>
+          <AsyncButton onClick={() => router.push("/onboarding/shop")} className="btn-ghost px-4 py-2 text-sm">← Back</AsyncButton>
+          <AsyncButton onClick={next} disabled={pending} className="btn-primary px-6 py-3">{pending ? <><span className="lume-spinner"/> Launching…</> : "Launch my store →"}</AsyncButton>
         </div>
       </div>
 
       {/* Live preview */}
-      <div className="sticky top-8 animate-fade-up [animation-delay:120ms]">
-        <div className="overflow-hidden rounded-[28px] bg-white/60 p-3 shadow-glow backdrop-blur">
-          <div className="overflow-hidden rounded-3xl">
-            <div className="max-h-[78vh] overflow-y-auto"><StoreTemplate key={selected} store={preview} preview /></div>
-          </div>
-        </div>
-        <div className="mt-3 text-center text-xs text-ink/50">Full template preview · scroll to explore</div>
-      </div>
+      <section className="min-w-0"><h2 className="mb-3 font-display text-2xl">Selected theme preview</h2><p className="mb-4 text-sm text-ink/60">{store.products.length ? "Your catalog" : "Illustrative sample products only — add your real products in the dashboard."}</p><StoreTemplate key={selected} store={preview} preview /></section>
     </div>
   );
 }

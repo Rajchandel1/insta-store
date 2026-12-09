@@ -2,4 +2,9 @@ node_modules/
 .next/
 .next-*/
 *.tsbuildinfo
+.env*
+review-artifacts/
+
+!.env.example
+
 config.bat

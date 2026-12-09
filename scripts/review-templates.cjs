@@ -1,4 +1,4 @@
-﻿const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path');
 class Browser {
  constructor(socket){this.socket=socket;this.pending=new Map();this.next=1;socket.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=this.pending.get(m.id);if(!p)return;this.pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}};}
  send(method,params={}){const id=this.next++;return new Promise((resolve,reject)=>{this.pending.set(id,{resolve,reject});this.socket.send(JSON.stringify({id,method,params}));});}
