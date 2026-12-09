@@ -1,9 +1,27 @@
 "use client";
+<<<<<<< HEAD
 import AsyncButton from "@/components/AsyncButton";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import {useState} from "react";
 export default function SignInPage(){const [loading,setLoading]=useState(false);
+=======
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+export default function SignInPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setTimeout(() => router.push("/onboarding/shop"), 600);
+  }
+
+>>>>>>> origin/main
   return (
     <main className="relative grid min-h-screen bg-cream lg:grid-cols-2">
       {/* Left: form */}
@@ -21,9 +39,31 @@ export default function SignInPage(){const [loading,setLoading]=useState(false);
           <h1 className="font-display text-4xl leading-tight sm:text-5xl">Welcome ✨</h1>
           <p className="mt-3 text-ink/70">Let&apos;s get your store glowing in 5 minutes.</p>
 
+<<<<<<< HEAD
           <AsyncButton className="btn-primary mt-8 w-full justify-center gap-3 py-4" disabled={loading} onClick={async()=>{setLoading(true);try{await signIn("google",{redirectTo:"/auth/continue"});}finally{setLoading(false);}}}>{!loading&&<span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white"><img src="/google.svg" width="18" height="18" alt="" aria-hidden="true" /></span>}{loading?"Connecting…":"Continue with Google"}</AsyncButton>
           <p className="mt-8 text-center text-xs text-ink/50">
             Read our <Link href="/terms" className="underline">Terms</Link> and <Link href="/privacy" className="underline">Privacy Policy</Link>.
+=======
+          <form onSubmit={submit} className="mt-8 space-y-5">
+            <div className="space-y-2">
+              <label className="label">Email or phone</label>
+              <input className="input" placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+            <button className="btn-primary w-full py-4 text-base" disabled={loading}>
+              {loading ? "Signing you in…" : "Continue"}
+            </button>
+            <div className="relative my-4 text-center text-xs text-ink/40">
+              <span className="bg-cream px-3">or</span>
+              <div className="absolute left-0 right-0 top-1/2 -z-10 h-px bg-ink/10" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <button type="button" className="btn-outline py-3">Google</button>
+              <button type="button" className="btn-outline py-3">Instagram</button>
+            </div>
+          </form>
+          <p className="mt-8 text-center text-xs text-ink/50">
+            By continuing you agree to our calm, friendly Terms.
+>>>>>>> origin/main
           </p>
         </div>
       </div>
@@ -41,9 +81,15 @@ export default function SignInPage(){const [loading,setLoading]=useState(false);
           <div>
             <div className="font-display text-5xl leading-tight">
               &ldquo;I posted my Lumé link on Sunday.<br/>
+<<<<<<< HEAD
               A storefront that feels like my brand.&rdquo;
             </div>
             <div className="mt-4 text-cream/60">— Illustrative seller example</div>
+=======
+              Got 12 orders by Monday.&rdquo;
+            </div>
+            <div className="mt-4 text-cream/60">— Aanya, Maison Lila Candles</div>
+>>>>>>> origin/main
           </div>
         </div>
       </aside>

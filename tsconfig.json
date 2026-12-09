@@ -15,7 +15,11 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
+<<<<<<< HEAD
     "jsx": "react-jsx",
+=======
+    "jsx": "preserve",
+>>>>>>> origin/main
     "incremental": true,
     "plugins": [
       {
@@ -35,8 +39,12 @@
     ".next/types/**/*.ts",
     ".next-verify/types/**/*.ts",
     ".next-boutique-dev/types/**/*.ts",
+<<<<<<< HEAD
     ".next-boutique-build/types/**/*.ts",
     ".next/dev/types/**/*.ts"
+=======
+    ".next-boutique-build/types/**/*.ts"
+>>>>>>> origin/main
   ],
   "exclude": [
     "node_modules"
