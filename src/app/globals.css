@@ -152,7 +152,6 @@ body {
   from { opacity: 0; transform: translateY(20px) scale(.96); }
   to   { opacity: 1; transform: translateY(0)    scale(1);  }
 }
-<<<<<<< HEAD
 
 html { scroll-padding-top: 76px; }
 body { min-width: 0; }
@@ -201,5 +200,3 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .shopping-dialog>.v3-select-menu{padding:5px!important;max-height:260px;overflow:auto}.shopping-dialog>.v3-toast{padding:14px 16px!important;max-height:none;overflow:visible}.hero-position-label .v3-select{width:100%;margin-top:6px}.v3-order-main:focus-visible,.v3-chart-tabs button:focus-visible{outline:2px solid #7954b5;outline-offset:3px}
 
 .action-spinner{display:inline-block;vertical-align:middle;margin-inline-end:8px;flex-shrink:0}button[aria-busy=true]{cursor:wait}button:disabled{cursor:not-allowed}.store-saving{position:fixed;right:20px;top:20px;z-index:10001;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:#202136;color:white;box-shadow:0 4px 20px #20213625;font-size:13px}
-=======
->>>>>>> origin/main
