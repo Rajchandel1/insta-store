@@ -1,16 +1,9 @@
 "use client";
-<<<<<<< HEAD
 import {notify} from "./feedback";
 import {instagramLink} from "./instagram";
 
 // ───────────────────────────────────────────────────────────────────────────────
 // Client snapshot of the authenticated seller's database store.
-=======
-
-// ───────────────────────────────────────────────────────────────────────────────
-// Lumé local mock data store. Persists to localStorage so all screens share state.
-// In production this becomes your DB layer (Postgres/Supabase/etc.)
->>>>>>> origin/main
 // ───────────────────────────────────────────────────────────────────────────────
 
 
@@ -69,11 +62,8 @@ export type Order = {
 };
 
 export type Store = {
-<<<<<<< HEAD
   revision?: number;
   published?: boolean;
-=======
->>>>>>> origin/main
   slug: string;
   name: string;
   tagline: string;
@@ -94,11 +84,7 @@ export type Store = {
   createdAt: string;
 };
 
-<<<<<<< HEAD
 
-=======
-const KEY = "lume:store:v1";
->>>>>>> origin/main
 
 const seedProducts = (cat: string): Product[] => {
   const presets: Record<string, Product[]> = {
@@ -148,7 +134,6 @@ export function emptyStore(): Store {
   };
 }
 
-<<<<<<< HEAD
 let current: Store|null=null;
 let writing=false;
 let generation=0;
@@ -180,29 +165,6 @@ export async function saveStore(s:Store){
 }
 export async function clearStore(){if(writing)return false;writing=true;savingChanged();try{const r=await fetch("/api/store",{method:"DELETE"});if(!r.ok)throw Error();return true;}catch{notify("Unable to unpublish store","error");return false;}finally{writing=false;savingChanged();await refreshStore();}}
 export async function publicRequest(slug:string,action:string,data:unknown){try{const r=await fetch(`/api/public/${encodeURIComponent(slug)}/${action}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await r.json();if(!r.ok){notify(result.error||"Request failed","error");return null;}return result;}catch{notify("Connection failed","error");return null;}}
-=======
-export function loadStore(): Store | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as Store;
-  } catch { return null; }
-}
-
-export function saveStore(s: Store) {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(KEY, JSON.stringify(s));
-  window.dispatchEvent(new CustomEvent("lume:store:change"));
-}
-
-export function clearStore() {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(KEY);
-  window.dispatchEvent(new CustomEvent("lume:store:change"));
-}
-
->>>>>>> origin/main
 export function seedDummyProducts(category: string) {
   return seedProducts(category);
 }
@@ -214,12 +176,8 @@ export function slugify(input: string) {
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
-<<<<<<< HEAD
     .slice(0, 32)
     .replace(/^-+|-+$/g, "");
-=======
-    .slice(0, 32);
->>>>>>> origin/main
 }
 
 export function seedDemoOrders(store: Store): Order[] {
