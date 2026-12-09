@@ -1,16 +1,9 @@
-<<<<<<< HEAD
 node_modules/
 .next/
 .next-*/
 *.tsbuildinfo
-.env*
 review-artifacts/
 
 !.env.example
-=======
-node_modules/
-.next/
-.next-*/
-*.tsbuildinfo
+
 config.bat
->>>>>>> origin/main
