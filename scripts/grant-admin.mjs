@@ -1,0 +1,2 @@
+import {PrismaClient} from '@prisma/client';
+const db=new PrismaClient();const email=process.argv[2];if(!email)throw Error('Usage: npm run admin:grant -- you@example.com');try{const u=await db.user.findUnique({where:{email}});if(!u)throw Error('User must sign in first');await db.$transaction([db.user.update({where:{id:u.id},data:{role:'ADMIN'}}),db.auditLog.create({data:{actorId:u.id,action:'ADMIN_GRANTED_BY_CLI',targetId:u.id}})]);console.log('Admin access granted.');}finally{await db.$disconnect();}

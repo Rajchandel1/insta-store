@@ -1,0 +1,41 @@
+name: Verify
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lume
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/lume
+      AUTH_SECRET: ci-only-not-a-production-secret-123456
+      AUTH_URL: http://localhost:3000
+      AUTH_GOOGLE_ID: ci-placeholder
+      AUTH_GOOGLE_SECRET: ci-placeholder
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lume
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npx prisma validate
+      - run: npm run db:deploy
+      - run: npm run typecheck
+      - run: npm run build
+      - run: |
+          npm start > /tmp/lume.log 2>&1 &
+          ready=0
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:3000/api/health; then ready=1; break; fi
+            sleep 2
+          done
+          if [ "$ready" -ne 1 ]; then cat /tmp/lume.log; exit 1; fi
+          npm test

@@ -1,0 +1,5 @@
+"use client";
+import {useEffect,useState,useRef} from 'react';
+import {createPortal} from 'react-dom';
+import type {ToastTone} from '@/lib/feedback';
+export default function ToastHost(){const [toast,setToast]=useState<{message:string;tone:ToastTone}|null>(null);const timer=useRef<ReturnType<typeof setTimeout> | undefined>(undefined);useEffect(()=>{const listener=(event:Event)=>{setToast((event as CustomEvent).detail);clearTimeout(timer.current);timer.current=setTimeout(()=>setToast(null),4500)};window.addEventListener('lume:toast',listener);return()=>{window.removeEventListener('lume:toast',listener);clearTimeout(timer.current)}},[]);const dialog=toast?.tone==='error'&&typeof document!=='undefined'?document.querySelector('dialog[open]'):null;return toast?createPortal(<div className={`v3-toast v3-toast-${toast.tone}`} role={toast.tone==='error'?'alert':'status'}><span>{toast.tone==='error'?'!':toast.tone==='success'?'✓':'i'}</span><p>{toast.message}</p><button aria-label="Dismiss notification" onClick={()=>setToast(null)}>×</button></div>,dialog||document.body):null;}

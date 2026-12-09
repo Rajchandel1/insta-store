@@ -1,5 +1,8 @@
+import ToastHost from "@/components/ToastHost";
+import ReceiptHost from "@/components/ReceiptHost";
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/components/order-receipt.css";
 import "@/components/templates/boutique.css";
 
 export const metadata: Metadata = {
@@ -19,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>{children}<ToastHost/><ReceiptHost/></body>
     </html>
   );
 }

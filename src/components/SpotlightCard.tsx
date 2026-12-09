@@ -3,7 +3,7 @@ import { useRef } from "react";
 
 type Props = React.HTMLAttributes<HTMLDivElement> & {
   dark?: boolean;
-  as?: keyof JSX.IntrinsicElements;
+  as?: keyof React.JSX.IntrinsicElements;
 };
 
 export default function SpotlightCard({ children, className = "", dark, as, ...rest }: Props) {

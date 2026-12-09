@@ -1,0 +1,7 @@
+import "server-only";
+import {createClient} from "@supabase/supabase-js";
+import {compressImage} from "./optimize";
+import {randomUUID} from "node:crypto";
+import {db} from "@/server/db/prisma";
+import {HttpError} from "@/server/http/errors";
+export async function uploadImage(userId:string,file:File){if(!file.size||file.size>10*1024*1024)throw new HttpError(413,"Choose an image under 10 MB.");let bytes:Buffer;try{bytes=await compressImage(Buffer.from(await file.arrayBuffer()));}catch{throw new HttpError(400,"Unable to process this image. Choose a supported photo.");}const client=createClient(process.env.SUPABASE_URL!,process.env.SUPABASE_SERVICE_ROLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false}});const bucket=process.env.SUPABASE_STORAGE_BUCKET||"lume-media";const path=`${userId}/${randomUUID()}.webp`;const {error}=await client.storage.from(bucket).upload(path,bytes,{contentType:"image/webp",cacheControl:"31536000"});if(error){console.error("Image storage upload failed",{status:error.statusCode,message:error.message});throw new HttpError(502,/bucket.*not found/i.test(error.message)?"Image storage bucket is missing. Run npm run storage:setup.":"Image storage is unavailable. Please try again.");}const url=client.storage.from(bucket).getPublicUrl(path).data.publicUrl;try{await db.mediaAsset.create({data:{userId,path,url}});}catch(e){await client.storage.from(bucket).remove([path]);throw e;}return {url};}

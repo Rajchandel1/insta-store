@@ -1,0 +1,1 @@
+export default function PageLoading(){return <div className="mx-auto max-w-6xl space-y-5 p-4 sm:p-8" role="status" aria-label="Loading page"><div className="lume-skeleton h-8 w-40"/><div className="grid grid-cols-2 gap-3">{[0,1,2,3].map(i=><div key={i} className="lume-skeleton h-28"/>)}</div><div className="lume-skeleton h-56"/><span className="sr-only">Loading…</span></div>}

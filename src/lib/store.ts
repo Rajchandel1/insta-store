@@ -1,8 +1,9 @@
 "use client";
+import {notify} from "./feedback";
+import {instagramLink} from "./instagram";
 
 // ───────────────────────────────────────────────────────────────────────────────
-// Lumé local mock data store. Persists to localStorage so all screens share state.
-// In production this becomes your DB layer (Postgres/Supabase/etc.)
+// Client snapshot of the authenticated seller's database store.
 // ───────────────────────────────────────────────────────────────────────────────
 
 
@@ -61,6 +62,8 @@ export type Order = {
 };
 
 export type Store = {
+  revision?: number;
+  published?: boolean;
   slug: string;
   name: string;
   tagline: string;
@@ -81,7 +84,7 @@ export type Store = {
   createdAt: string;
 };
 
-const KEY = "lume:store:v1";
+
 
 const seedProducts = (cat: string): Product[] => {
   const presets: Record<string, Product[]> = {
@@ -131,27 +134,37 @@ export function emptyStore(): Store {
   };
 }
 
-export function loadStore(): Store | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as Store;
-  } catch { return null; }
+let current: Store|null=null;
+let writing=false;
+let generation=0;
+export function loadStore(){return current;}
+export function isStoreSaving(){return writing;}
+export function subscribeStoreSaving(listener:()=>void){window.addEventListener("lume:store:saving",listener);return()=>window.removeEventListener("lume:store:saving",listener);}
+function savingChanged(){if(typeof window!=="undefined")window.dispatchEvent(new CustomEvent("lume:store:saving"));}
+export function hydrateStore(s:Store|null){current=s; generation++; if(typeof window!=="undefined")window.dispatchEvent(new CustomEvent("lume:store:change"));}
+export async function refreshStore(){if(writing)return;const g=generation;try{const r=await fetch("/api/store",{cache:"no-store"});if(r.ok&&!writing){const next=await r.json() as Store|null;if(!writing&&g===generation&&next?.revision!==current?.revision)hydrateStore(next);}}catch{}}
+export async function saveStore(s:Store){
+ if(writing){notify("A save is already in progress.","info");return false;}
+ const instagram=instagramLink(s.instagram);
+ if(s.instagram?.trim()&&!instagram){notify("Enter a full Instagram link, such as https://www.instagram.com/yourshop/.","error");return false;}
+ const previous=current;
+ writing=true;savingChanged();
+ hydrateStore({...s,instagram});
+ const optimisticGeneration=generation;
+ try{
+  const r=await fetch("/api/store",{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({...s,instagram})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"Save failed. Your changes were not saved.");
+  if(generation===optimisticGeneration)hydrateStore(data);
+  return true;
+ }catch(error){
+  if(generation===optimisticGeneration)hydrateStore(previous);
+  notify(error instanceof Error?error.message:"Unable to save. Check your connection.","error");
+  return false;
+ }finally{writing=false;savingChanged();}
 }
-
-export function saveStore(s: Store) {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(KEY, JSON.stringify(s));
-  window.dispatchEvent(new CustomEvent("lume:store:change"));
-}
-
-export function clearStore() {
-  if (typeof window === "undefined") return;
-  localStorage.removeItem(KEY);
-  window.dispatchEvent(new CustomEvent("lume:store:change"));
-}
-
+export async function clearStore(){if(writing)return false;writing=true;savingChanged();try{const r=await fetch("/api/store",{method:"DELETE"});if(!r.ok)throw Error();return true;}catch{notify("Unable to unpublish store","error");return false;}finally{writing=false;savingChanged();await refreshStore();}}
+export async function publicRequest(slug:string,action:string,data:unknown){try{const r=await fetch(`/api/public/${encodeURIComponent(slug)}/${action}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const result=await r.json();if(!r.ok){notify(result.error||"Request failed","error");return null;}return result;}catch{notify("Connection failed","error");return null;}}
 export function seedDummyProducts(category: string) {
   return seedProducts(category);
 }
@@ -163,7 +176,8 @@ export function slugify(input: string) {
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
     .replace(/-+/g, "-")
-    .slice(0, 32);
+    .slice(0, 32)
+    .replace(/^-+|-+$/g, "");
 }
 
 export function seedDemoOrders(store: Store): Order[] {

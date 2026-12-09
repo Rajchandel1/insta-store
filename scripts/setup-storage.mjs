@@ -1,0 +1,10 @@
+import {createClient} from '@supabase/supabase-js';
+const client=createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const bucket=process.env.SUPABASE_STORAGE_BUCKET;
+if(!bucket)throw new Error('SUPABASE_STORAGE_BUCKET is required');
+const {data,error}=await client.storage.getBucket(bucket);
+if(error && !/not found/i.test(error.message))throw error;
+const opts={public:true,fileSizeLimit:3000000,allowedMimeTypes:['image/webp']};
+const result=data?await client.storage.updateBucket(bucket,opts):await client.storage.createBucket(bucket,opts);
+if(result.error)throw result.error;
+console.log('Media bucket ready. Public reads only; keep upload credentials server-side.');
