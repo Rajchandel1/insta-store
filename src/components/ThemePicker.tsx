@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import DialogCloseButton from "./DialogCloseButton";
 import StoreTemplate from "./StoreTemplate";
 import SafeImage from "./SafeImage";
 import { previewStore } from "@/lib/preview";
@@ -29,5 +30,5 @@ function PreviewDialog({ theme, store, onClose, onSelect }: {
         const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         dialog?.showModal(); const previous = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { dialog?.close(); document.body.style.overflow = previous; opener?.focus(); }; }, []);
     return createPortal(<dialog ref={ref} className="template-preview-native" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget)
-        onClose(); }} aria-label={`${templateInfo[theme].title} template preview`}><div className="template-preview-panel"><div className="template-preview-toolbar"><span>{templateInfo[theme].title} · {store.products.every(p=>p.id.startsWith("preview-")) ? "Sample collection" : "Your store preview"}</span><div><button type="button" onClick={onSelect}>Use this template</button><button type="button" onClick={onClose} aria-label="Close preview">Close ×</button></div></div><StoreTemplate store={{ ...store, theme }} preview/></div></dialog>, document.body);
+        onClose(); }} aria-label={`${templateInfo[theme].title} template preview`}><div className="template-preview-panel"><div className="template-preview-toolbar"><span>{templateInfo[theme].title} · {store.products.every(p=>p.id.startsWith("preview-")) ? "Sample collection" : "Your store preview"}</span><div><button type="button" onClick={onSelect}>Use this template</button><DialogCloseButton onClick={onClose} label="Close template preview" /></div></div><StoreTemplate store={{ ...store, theme }} preview/></div></dialog>, document.body);
 }

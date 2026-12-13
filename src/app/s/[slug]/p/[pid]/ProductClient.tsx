@@ -1,5 +1,6 @@
 "use client";
 import AsyncButton from "@/components/AsyncButton";
+import DialogCloseButton from "@/components/DialogCloseButton";
 import {notify} from "@/lib/feedback";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
@@ -11,9 +12,10 @@ import { ProductTemplate } from "@/components/StoreTemplate";
 import ProductGallery from "@/components/templates/ProductGallery";
 import { ProductDetails } from "@/components/templates/shared";
 import { templatePalette } from "@/components/templates/registry";
+import { useLivePublicStore } from "@/lib/useLivePublicStore";
 
 export default function ProductPage({ params,initial }: { params: { slug: string; pid: string };initial:Store }) {
-  const [store, setStore] = useState<Store | null>(initial);
+  const { store, setStore } = useLivePublicStore(initial);
   const [showOrder, setShowOrder] = useState(false);
   const [showReview, setShowReview] = useState(false);
 
@@ -83,7 +85,7 @@ function OrderSheet({ product, store, theme: t, onClose, onSubmit }: { product: 
             <div className="text-xs uppercase tracking-wider opacity-60">Checkout</div>
             <div className="font-display text-2xl" style={{ fontFamily: t.fontDisplay }}>{product.name}</div>
           </div>
-          <AsyncButton disabled={placing} onClick={onClose} aria-label="Close dialog" className="grid h-11 w-11 shrink-0 place-items-center rounded-full" style={{ background: `${t.text}10` }}>×</AsyncButton>
+          <DialogCloseButton disabled={placing} onClick={onClose} style={{ background: `${t.text}10` }} />
         </div>
 
         <fieldset disabled={placing} className="border-0 m-0 p-0 min-w-0"><div className="mb-4 flex items-center justify-between rounded-2xl p-3" style={{ background: `${t.text}08` }}>
@@ -125,7 +127,7 @@ function ReviewSheet({ theme: t, onClose, onSubmit }: { theme: any; onClose: () 
       <div className="w-full max-w-md rounded-t-[28px] p-6 shadow-glow sm:rounded-[28px]" style={{ background: t.surface, color: t.text }} onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <div className="font-display text-2xl" style={{ fontFamily: t.fontDisplay }}>Write a review</div>
-          <AsyncButton onClick={onClose} aria-label="Close dialog" className="grid h-11 w-11 shrink-0 place-items-center rounded-full" style={{ background: `${t.text}10` }}>×</AsyncButton>
+          <DialogCloseButton onClick={onClose} style={{ background: `${t.text}10` }} />
         </div>
         <div className="space-y-3">
           <div className="flex items-center gap-2">

@@ -32,6 +32,8 @@ Visit https://console.cloud.google.com/auth/overview, choose a project, configur
 
 UI trigger: `/signin` → Continue with Google calls `signIn('google', {redirectTo:'/auth/continue'})` → Auth.js provider route `/api/auth/signin/google` (POST with CSRF; do not implement a bare GET redirect) → Google → `/api/auth/callback/google` → `/auth/continue` → onboarding or dashboard. Auth.js persists database sessions. Sign out via dashboard/settings.
 
+Admin console: open `/admin-ar` and sign in with the locally configured admin email and password. The app reads `ADMIN_EMAIL`, `ADMIN_PASSWORD_SALT`, and `ADMIN_PASSWORD_HASH` from `.env.local`; the password itself is not stored in the file. The password hash uses Node's `scrypt` with a random salt. Keep these values private and replace the initial local password before any shared or production deployment. Admin sessions are signed, HTTP-only cookies that expire after eight hours. The dashboard ranks shops and products by non-cancelled order value, shows the last seven days of order value, and paginates recent shops. These figures are order values, not verified payments. Shop deletion permanently removes its associated products, orders, reviews, and memberships; the UI requires confirmation. Admins can suspend/reactivate a shop; suspension hides its public storefront and blocks seller dashboard access and seller writes, while preserving the shop's data. Owners are shown a message asking them to contact the admin.
+
 ## 4. Install and migrate
 Run in this order, after filling .env:
 
@@ -48,7 +50,7 @@ npm run build
 npm run dev
 ```
 
-`db:deploy` applies the included initial migration under `prisma/migrations`. No manual SQL editor step is required. `storage:setup` creates/updates the public-read media bucket via the server API; uploaded media is public by design, do not upload sensitive files. Use a dedicated bucket rather than modifying an existing bucket. `db:studio` opens Prisma Studio; `npm run db:dev -- --name feature_name` is for a separate development database with shadow DB support, not production. Never use migrate reset on production. Keep migrations in Git. If a Supabase migration fails, inspect the error before attempting recovery; do not mark it applied without verifying the schema.
+`db:deploy` applies the included migrations under `prisma/migrations`, including the shop suspension flag. No manual SQL editor step is required. `storage:setup` creates/updates the public-read media bucket via the server API; uploaded media is public by design, do not upload sensitive files. Use a dedicated bucket rather than modifying an existing bucket. `db:studio` opens Prisma Studio; `npm run db:dev -- --name feature_name` is for a separate development database with shadow DB support, not production. Never use migrate reset on production. Keep migrations in Git. If a Supabase migration fails, inspect the error before attempting recovery; do not mark it applied without verifying the schema.
 
 Open http://localhost:3000, and http://localhost:3000/api/health should return `{ "status": "ok" }`. In a second terminal with server running: `npm test` (unauthenticated API, origin, unknown store, DB health and admin checks). CI runs a build and smoke tests against a disposable PostgreSQL instance.
 
@@ -59,11 +61,10 @@ Open http://localhost:3000, and http://localhost:3000/api/health should return `
 - WhatsApp only opens a prepared message; not a confirmed order or tracked send.
 - Change status; verify persistence. Submit a review, then remove it from seller dashboard.
 - Sign in as account B, make another shop. Verify B cannot access A's private records, even if it knows A's slug/product/order IDs. Check stale revision conflicts in two tabs. Verify public page disappears after unpublish.
-- Sign out and ensure private routes redirect. Only admins can access `/admin-ar`.
+- Sign out and ensure private routes redirect. Verify `/admin-ar` prompts for admin credentials, supports shop/product management, and shows shop/product rankings, daily order-value analytics, and paginated recent shops.
+- Verify admin edit/add forms open as dialogs; suspend a published shop, confirm its storefront is unavailable and its owner sees the admin-contact notice, then reactivate it.
 - Check image size/type rejection, duplicate order retry, invalid input and rate limits.
 - Test each of the six templates on mobile and desktop.
-
-Optional admin: first sign in with intended Google account, then run `npm run admin:grant -- your-email@example.com` locally with trusted DB access. Navigate to `/admin-ar`. This is a read-only overview; no user suspension or global destructive actions included.
 
 ## 6. Layers and deployment
 `src/app` UI/HTTP entrypoints; `src/server/auth` OAuth and authentication guard; `src/server/validation` Zod; `src/server/services` business logic; `src/server/repositories` store read queries and serialization; `src/server/db` Prisma singleton; `src/server/storage` image processing/object storage; `src/server/http` error and origin handling. The current UI uses a private in-memory snapshot compatibility adapter; writes are asynchronous, transactional and revision checked. The API rejects client-supplied customer orders and review creation through seller snapshots. Orders use integer paise and guest checkout prices calculated server-side. Product archival preserves order snapshots. Store membership scopes all seller operations; current UI supports one owner store per account.
