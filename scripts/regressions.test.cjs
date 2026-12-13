@@ -109,6 +109,42 @@ test('Supabase transaction URL disables prepared statements and preserves creden
  assert.equal(url.searchParams.get('pgbouncer'),'true');assert.equal(url.searchParams.get('sslmode'),'require');assert.equal(url.searchParams.get('connection_limit'),'2');assert.equal(url.password,'password');
  assert.equal(new URL(databaseUrl('postgresql://user:password@localhost:5432/db')).searchParams.has('pgbouncer'),false);
 });
+test('admin product writes retry transaction conflicts and allow time for pooled connections',async()=>{
+ const {z}=require('zod');
+ class KnownRequestError extends Error{constructor(code){super(code);this.code=code;}}
+ const product={id:'product-a',storeId:'store-a',name:'Updated',priceMinor:1000,image:'',images:[],details:[],category:null,description:null,inStock:true,archived:false};
+ const tx={product:{update:async()=>product},store:{update:async()=>({})},auditLog:{create:async()=>({})}};
+ for(const code of ['P2024','P2034']){
+  let attempts=0;let options;
+  const db={$transaction:async(work,transactionOptions)=>{attempts++;options=transactionOptions;if(attempts===1)throw new KnownRequestError(code);return work(tx);}};
+  const admin=load('src/server/services/admin.ts',{
+   'server-only':{},
+   '@prisma/client':{Prisma:{PrismaClientKnownRequestError:KnownRequestError}},
+   '@/server/db/prisma':{db},
+   '@/server/http/errors':{HttpError:class extends Error{}},
+   '@/server/validation/schemas':{media:z.string(),status:z.string()},
+  });
+  const result=await admin.updateAdminRecord({
+   type:'product',storeId:'store-a',id:'product-a',name:'Updated',price:10,image:'',
+   category:'',description:'',inStock:true,archived:false,
+  },'admin@example.com');
+  assert.equal(result,product);
+  assert.equal(attempts,2);
+  assert.equal(options.maxWait,10_000);
+  assert.equal(options.timeout,15_000);
+ }
+});
+test('admin revision token is derived from all dashboard data sources',async()=>{
+ const db={$queryRaw:async(strings)=>{const sql=strings.join(' ');for(const table of ['Store','Product','Order','User'])assert.match(sql,new RegExp(`"${table}"`));return [{revision:'2:4:2026-12-12:4:5:2'}];}};
+ const admin=load('src/server/services/admin.ts',{
+  'server-only':{},
+  '@prisma/client':{Prisma:{}},
+  '@/server/db/prisma':{db},
+  '@/server/http/errors':{HttpError:class extends Error{}},
+  '@/server/validation/schemas':{media:require('zod').z.string(),status:require('zod').z.string()},
+ });
+ assert.deepEqual(await admin.adminRevision(),{revision:'2:4:2026-12-12:4:5:2'});
+});
 test('duplicate shop links receive distinct prefixes within the slug limit',()=>{
  const base='a'.repeat(30)+'-a';const values=Array.from({length:120},(_,i)=>prefixedSlug(base,i));
  assert.equal(prefixedSlug('flower-shop',1),'2-flower-shop');assert.equal(new Set(values).size,values.length);

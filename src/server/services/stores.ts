@@ -20,7 +20,8 @@ export async function updateSeller(userId:string,input:unknown){
    if(!taken||taken.id===s?.id){data.slug=slug;break;}
    if(++attempt>10000)throw new HttpError(409,"Unable to allocate a store link. Try another name.");
   }
-  if(s){if(revision!==s.revision)throw new HttpError(409,"Store changed. Reload and try again.");const changed=await tx.store.updateMany({where:{id:s.id,revision},data:{...data,published:published??s.published,revision:{increment:1}}});if(!changed.count)throw new HttpError(409,"Store changed. Reload and try again.");}
+  if(s?.suspended)throw new HttpError(403,"Your shop is suspended. Please contact the admin.");
+  if(s){if(revision!==s.revision)throw new HttpError(409,"Store changed. Reload and try again.");const changed=await tx.store.updateMany({where:{id:s.id,revision,suspended:false},data:{...data,published:published??s.published,revision:{increment:1}}});if(!changed.count)throw new HttpError(409,"Store changed. Reload and try again.");}
   else {if(revision!==undefined)throw new HttpError(409,"Store no longer exists");s=await tx.store.create({data:{...data,published:published??false,members:{create:{userId,role:"OWNER"}}}});}
   const storeId=s.id;
   const existingProducts=await tx.product.findMany({where:{storeId,archived:false}});
