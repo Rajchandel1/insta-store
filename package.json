@@ -3,9 +3,9 @@
   "version": "0.4.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
+    "dev": "node init && next dev",
+    "build": "node init && prisma generate && next build",
+    "start": "node init && next start",
     "lint": "tsc --noEmit",
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
@@ -16,7 +16,6 @@
     "db:dev": "prisma migrate dev",
     "env:check": "node scripts/check-env.cjs",
     "storage:setup": "node --env-file=.env scripts/setup-storage.mjs",
-    "admin:grant": "node --env-file=.env scripts/grant-admin.mjs",
     "test": "node --test scripts/backend-smoke.test.cjs scripts/regressions.test.cjs scripts/template-render.test.cjs",
     "test:unit": "node --test scripts/regressions.test.cjs scripts/template-render.test.cjs"
   },

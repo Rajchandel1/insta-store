@@ -1,5 +1,6 @@
 "use client";
 import AsyncButton from "@/components/AsyncButton";
+import DialogCloseButton from "@/components/DialogCloseButton";
 import StyledSelect from "@/components/StyledSelect";
 import {notify} from "@/lib/feedback";
 import Pagination,{pageOf} from "@/components/Pagination";
@@ -81,7 +82,7 @@ export default function OrdersPage() {
                 <div className="text-xs uppercase tracking-wider text-ink/50">Order #{selected.id.slice(0, 6)}</div>
                 <div className="break-words font-display text-2xl">{selected.productName}</div>
               </div>
-              <AsyncButton onClick={() => setSelected(null)} aria-label="Close order details" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white shadow">×</AsyncButton>
+              <DialogCloseButton onClick={() => setSelected(null)} label="Close order details" className="bg-white shadow" />
             </div>
 
             <div className="space-y-3 rounded-2xl bg-white p-4 text-sm">
