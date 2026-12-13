@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import {acknowledgeReceipt,receiptAmount,savedReceipt,whatsappOrderUrl,type OrderReceipt} from '@/lib/order-receipt';
 import AsyncButton from './AsyncButton';
+import DialogCloseButton from './DialogCloseButton';
 import ShoppingDialog from './ShoppingDialog';
 import {loadReceiptLogo} from '@/lib/receipt-logo';
 
@@ -22,7 +23,7 @@ export default function ReceiptHost(){
  function close(){acknowledgeReceipt();setOpen(false);}
  if(!receipt)return null;
  return <>{!open&&<AsyncButton className="receipt-reopen" onClick={()=>setOpen(true)}><ReceiptIcon/>Your receipt</AsyncButton>}{open&&<ShoppingDialog label="Your order receipt" onClose={close}><div className="receipt-panel">
-  <div className="receipt-panel-heading"><div><span className="receipt-eyebrow">A LITTLE SOMETHING TO KEEP</span><h2>Your order, on paper.</h2><p>Saved with {receipt.storeName}. Keep a copy for yourself.</p></div><AsyncButton className="receipt-close" onClick={close} aria-label="Close receipt">×</AsyncButton></div>
+  <div className="receipt-panel-heading"><div><span className="receipt-eyebrow">A LITTLE SOMETHING TO KEEP</span><h2>Your order, on paper.</h2><p>Saved with {receipt.storeName}. Keep a copy for yourself.</p></div><DialogCloseButton className="receipt-close" onClick={close} label="Close receipt" /></div>
   <div className="receipt-machine" aria-hidden="true"><div className="receipt-machine-top"><span className="receipt-machine-light"/><span>LUMÉ / ORDER DESK</span><i/></div><div className="receipt-machine-slot"/></div>
   <div className="receipt-output"><article className="receipt-paper" key={receipt.id}>
    <ReceiptLogo url={receipt.storeLogoUrl}/><h3>{receipt.storeName}</h3><p className="receipt-paper-subtitle">A good find. A little joy.</p>

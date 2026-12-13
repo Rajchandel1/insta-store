@@ -2,7 +2,7 @@ import { z } from "zod";
 import {instagramLink} from "@/lib/instagram";
 const str=(n:number)=>z.string().max(n);
 const id=z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
-const media=z.string().max(2048).refine(v=>!v||/^https:\/\//.test(v)||/^\/template-samples\/[a-z0-9-]+\.svg$/.test(v),"Invalid image URL");
+export const media=z.string().max(2048).refine(v=>!v||/^https:\/\//.test(v)||/^\/template-samples\/[a-z0-9-]+\.svg$/.test(v),"Invalid image URL");
 export const status=z.enum(["new","confirmed","shipped","delivered","cancelled"]);
 export const product=z.object({id,name:str(200).min(1),price:z.number().positive().max(100000).refine(v=>Math.abs(v*100-Math.round(v*100))<0.00001),image:media,images:z.array(media).max(12).optional(),details:z.array(z.object({id,label:str(100),value:str(500),style:z.enum(["tile","badge","row"])})).max(50).optional(),description:str(10000).optional(),category:str(100).optional(),inStock:z.boolean(),reviews:z.array(z.object({id})).max(5000).optional()});
 const reserved=new Set(["api","admin-ar","dashboard","onboarding","signin","auth","privacy","terms","s","_next"]);
