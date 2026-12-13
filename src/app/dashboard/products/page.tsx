@@ -1,5 +1,6 @@
 "use client";
 import AsyncButton from "@/components/AsyncButton";
+import DialogCloseButton from "@/components/DialogCloseButton";
 import StyledSelect from "@/components/StyledSelect";
 import Pagination,{pageOf} from "@/components/Pagination";
 import PageLoading from "@/components/PageLoading";
@@ -83,7 +84,7 @@ export default function ProductsAdminPage() {
           <div className="flex min-w-0 flex-1 gap-1 rounded-2xl bg-ink/5 p-1 text-sm sm:flex-none">
             <AsyncButton onClick={() => setTab("products")} aria-pressed={tab==="products"} className={`flex-1 rounded-xl px-4 py-3 transition ${tab === "products" ? "bg-white shadow" : "text-ink/60"}`}>Catalog</AsyncButton>
             <AsyncButton onClick={() => setTab("reviews")} aria-pressed={tab==="reviews"} className={`flex-1 rounded-xl px-4 py-3 transition ${tab === "reviews" ? "bg-white shadow" : "text-ink/60"}`}>
-              Reviews · {store.products.reduce((s, p) => s + (p.reviews?.length || 0), 0)}
+              Reviews
             </AsyncButton>
           </div>
           {tab === "products" && (
@@ -124,7 +125,7 @@ export default function ProductsAdminPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="truncate font-semibold">{p.name}</div>
-                      <div className="text-sm text-ink/60">{store.currency}{p.price} · {p.reviews?.length || 0} reviews</div>
+                      <div className="text-sm text-ink/60">{store.currency}{p.price}</div>
                     </div>
                   </div>
 
@@ -163,7 +164,7 @@ export default function ProductsAdminPage() {
             {store.products.filter((p) => (p.reviews?.length || 0) > 0).map((p) => (
               <AsyncButton key={p.id} onClick={() => {setReviewProductId(p.id);setReviewPage(1)}} className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${reviewProductId === p.id ? "border-ink bg-ink text-cream" : "border-ink/10 bg-white text-ink/70"}`}>
                 <SafeImage src={p.image} alt="" className="h-5 w-5 rounded-full object-cover" />
-                {p.name} <span className="opacity-60">· {p.reviews!.length}</span>
+                {p.name}
               </AsyncButton>
             ))}
           </div>
@@ -218,7 +219,7 @@ function ProductModal({ product, categories, currency, onClose, onSave }: { prod
       <div className="max-h-[92dvh] overflow-y-auto w-full max-w-lg rounded-t-[28px] bg-cream p-6 shadow-glow sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <div className="font-display text-2xl">{product.name ? "Edit product" : "New product"}</div>
-          <AsyncButton onClick={onClose} aria-label="Close product editor" className="grid h-11 w-11 place-items-center rounded-full bg-white shadow">×</AsyncButton>
+          <DialogCloseButton onClick={onClose} label="Cancel product editing" className="bg-white shadow" />
         </div>
         <div className="space-y-4">
           <div><label className="label">Name</label><input className="input mt-2" value={p.name} onChange={(e) => setP({ ...p, name: e.target.value })} /></div>
