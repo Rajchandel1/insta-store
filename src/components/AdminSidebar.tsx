@@ -40,9 +40,9 @@ export default function AdminSidebar({
     <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col border-r border-ink/5 bg-white/60 p-5 backdrop-blur lg:flex">
       <div className="flex min-w-0 items-center gap-2">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink text-cream">
-          <span className="font-display text-xl">L</span>
+          <span className="font-display text-xl">A</span>
         </span>
-        <span className="truncate font-display text-xl">Lumé admin</span>
+        <span className="truncate font-display text-xl">Arrlo admin</span>
       </div>
       <button className="btn-outline mt-4 px-3 py-2" onClick={signOut}>Sign out</button>
       <nav className="mt-8 space-y-1" aria-label="Admin sections">
@@ -64,9 +64,9 @@ export default function AdminSidebar({
     <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink/5 bg-cream/80 px-5 py-3 backdrop-blur lg:hidden">
       <div className="flex min-w-0 items-center gap-2">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-ink text-cream">
-          <span className="font-display text-xl">L</span>
+          <span className="font-display text-xl">A</span>
         </span>
-        <span className="truncate font-display text-xl">Lumé admin</span>
+        <span className="truncate font-display text-xl">Arrlo admin</span>
       </div>
       <button className="btn-outline px-3 py-2" onClick={signOut}>Sign out</button>
     </header>

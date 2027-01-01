@@ -13,7 +13,7 @@
   color: var(--tte-modal-text);
 }
 
-html[data-lume-dashboard-theme='dark'] .template-preview-native .tte-common-preview {
+html[data-arrlo-dashboard-theme='dark'] .template-preview-native .tte-common-preview {
   --tte-modal-accent: #D8BCEB;
   --tte-modal-accent-fg: #30223C;
   --tte-modal-muted: #D7CFDF;

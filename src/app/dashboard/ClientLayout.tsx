@@ -43,8 +43,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-lume-dashboard-theme", theme);
-    return () => document.documentElement.removeAttribute("data-lume-dashboard-theme");
+    document.documentElement.setAttribute("data-arrlo-dashboard-theme", theme);
+    return () => document.documentElement.removeAttribute("data-arrlo-dashboard-theme");
   }, [theme]);
 
   function toggleTheme() {
@@ -99,14 +99,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (!store) return <PageLoading/>;
 
   return (
-    <div className="lume-dashboard min-h-screen bg-cream text-ink" data-theme={theme}>
+    <div className="arrlo-dashboard min-h-screen bg-cream text-ink" data-theme={theme}>
       {/* Side nav (desktop) */}
       <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-ink/5 bg-white/60 p-5 backdrop-blur lg:flex">
         <Link href="/" className="flex min-w-0 items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-cream">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 8 6 13a6 6 0 0012 0c0-5-3-7-6-11z" fill="currentColor" /></svg>
           </span>
-          <span className="font-display text-xl">Lumé</span>
+          <span className="font-display text-xl">Arrlo</span>
         </Link>
         <div className="mt-6">
           <ThemeToggle theme={theme} onToggle={toggleTheme}/>
@@ -188,11 +188,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
 function ThemeToggle({theme,onToggle,compact=false}:{theme:"light"|"dark";onToggle:()=>void;compact?:boolean}) {
   const dark = theme === "dark";
-  return <button type="button" className={`lume-theme-toggle ${compact ? "lume-theme-toggle-compact" : ""}`} onClick={onToggle} role="switch" aria-checked={dark} aria-label="Dark mode" title={dark ? "Switch to light mode" : "Switch to dark mode"}>
-    {!compact && <span className="lume-theme-label">{dark ? "Dark mode" : "Light mode"}</span>}
-    <span className="lume-theme-track" aria-hidden="true">
-      <span className="lume-theme-sun"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span>
-      <span className="lume-theme-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg></span>
+  return <button type="button" className={`arrlo-theme-toggle ${compact ? "arrlo-theme-toggle-compact" : ""}`} onClick={onToggle} role="switch" aria-checked={dark} aria-label="Dark mode" title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+    {!compact && <span className="arrlo-theme-label">{dark ? "Dark mode" : "Light mode"}</span>}
+    <span className="arrlo-theme-track" aria-hidden="true">
+      <span className="arrlo-theme-sun"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span>
+      <span className="arrlo-theme-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg></span>
     </span>
   </button>;
 }

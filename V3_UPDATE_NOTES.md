@@ -1,4 +1,4 @@
-# Lumé frontend V3
+# Arrlo frontend V3
 
 Based on the V2 ZIP. All six storefront themes are retained. No dependency changes.
 

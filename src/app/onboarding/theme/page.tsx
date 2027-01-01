@@ -60,7 +60,7 @@ export default function ThemeStep() {
 
         <div className="mt-8 flex items-center justify-between">
           <AsyncButton onClick={() => router.push("/onboarding/shop")} className="btn-ghost px-4 py-2 text-sm">← Back</AsyncButton>
-          <AsyncButton onClick={next} disabled={pending} className="btn-primary px-6 py-3">{pending ? <><span className="lume-spinner"/> Launching…</> : "Launch my store →"}</AsyncButton>
+          <AsyncButton onClick={next} disabled={pending} className="btn-primary px-6 py-3">{pending ? <><span className="arrlo-spinner"/> Launching…</> : "Launch my store →"}</AsyncButton>
         </div>
       </div>
 

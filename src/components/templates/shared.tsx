@@ -178,7 +178,7 @@ export function Empty({ catalog }: {
 export function Story({ store, title = "A little about the maker" }: TemplateProps & {
     title?: ReactNode;
 }) { return <section className="boutique-story"><TemplateText store={store} field="storyKicker" className="boutique-kicker">THE STORY</TemplateText><h2>{title}</h2><p>{store.about || store.tagline || <TemplateText store={store} field="storyBody">Discover the collection and find something that feels like you.</TemplateText>}</p><Instagram store={store}/></section>; }
-export function Credit() { return <Link href="/" className="boutique-credit">Made with Lumé ↗</Link>; }
+export function Credit() { return <Link href="/" className="boutique-credit">Made with Arrlo ↗</Link>; }
 export function useCollectionId() { return `collection-${useId().replace(/:/g, "")}`; }
 export function ProductDetails({ product }: {
     product: Product;

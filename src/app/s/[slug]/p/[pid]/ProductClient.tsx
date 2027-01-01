@@ -25,7 +25,7 @@ export default function ProductPage({ params,initial }: { params: { slug: string
   useEffect(() => { setShowOrder(false); setShowReview(false); }, [params.slug, params.pid]);
 
 
-  if (!store) return <main className="grid min-h-screen place-items-center bg-cream"><Link href="/">Store not found · Back to Lumé</Link></main>;
+  if (!store) return <main className="grid min-h-screen place-items-center bg-cream"><Link href="/">Store not found · Back to Arrlo</Link></main>;
   const product = store.products.find((p) => p.id === params.pid);
   if (!product) return (
     <main className="grid min-h-screen place-items-center bg-cream"><div className="text-center"><div className="font-display text-3xl">Product not found</div><Link href={`/${params.slug}`} className="btn-outline mt-4 px-4 py-2">← Back</Link></div></main>

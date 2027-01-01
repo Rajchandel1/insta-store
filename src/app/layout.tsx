@@ -6,9 +6,9 @@ import "@/components/order-receipt.css";
 import "@/components/templates/boutique.css";
 
 export const metadata: Metadata = {
-  title: "Lumé — Your Instagram store, beautifully done.",
+  title: "Arrlo — Your Instagram store, beautifully done.",
   description:
-    "Lumé turns your Instagram shop into a stunning website in minutes. Free, gorgeous templates for candles, flowers, gifts, crafts & more.",
+    "Arrlo turns your Instagram shop into a stunning website in minutes. Free, gorgeous templates for candles, flowers, gifts, crafts & more.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

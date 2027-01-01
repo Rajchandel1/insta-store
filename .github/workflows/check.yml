@@ -4,8 +4,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/lume
-      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/lume
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/arrlo
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/arrlo
       AUTH_SECRET: ci-only-not-a-production-secret-123456
       AUTH_URL: http://localhost:3000
       AUTH_GOOGLE_ID: ci-placeholder
@@ -15,7 +15,7 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: lume
+          POSTGRES_DB: arrlo
         ports: ['5432:5432']
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
@@ -37,11 +37,11 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       - run: |
-          npm start > /tmp/lume.log 2>&1 &
+          npm start > /tmp/arrlo.log 2>&1 &
           ready=0
           for i in $(seq 1 30); do
             if curl -fs http://localhost:3000/api/health; then ready=1; break; fi
             sleep 2
           done
-          if [ "$ready" -ne 1 ]; then cat /tmp/lume.log; exit 1; fi
+          if [ "$ready" -ne 1 ]; then cat /tmp/arrlo.log; exit 1; fi
           npm test

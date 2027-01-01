@@ -1,4 +1,4 @@
-# Lume
+# Arrlo
 
 A storefront builder for independent sellers, using Next.js 16, React 19, Google sign-in through Auth.js, Prisma 6/PostgreSQL, and Supabase image storage.
 

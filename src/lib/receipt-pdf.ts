@@ -33,7 +33,7 @@ export function receiptCanvases(input:OrderReceipt,logo:HTMLImageElement|null=nu
   const ctx=canvas.getContext('2d');if(!ctx)throw new Error('PDF rendering is unavailable in this browser.');
   context=ctx;context.scale(scale,scale);context.fillStyle='#f6f0f8';context.fillRect(0,0,width,height);
   context.fillStyle='#fffdfa';context.beginPath();context.roundRect(28,24,width-56,height-48,18);context.fill();
-  context.fillStyle=accent;context.fillRect(52,48,34,3);font(9,600);context.fillStyle=muted;context.fillText('LUMÉ / ORDER RECEIPT',98,46);
+  context.fillStyle=accent;context.fillRect(52,48,34,3);font(9,600);context.fillStyle=muted;context.fillText('ARRLO / ORDER RECEIPT',98,46);
   y=86;pages.push(canvas);
   if(pages.length>1){text(receipt.storeName,19,600,ink);text('Your order receipt, continued.',10,400,muted);y+=16;}
  }
@@ -63,13 +63,13 @@ export function receiptCanvases(input:OrderReceipt,logo:HTMLImageElement|null=nu
  label('WHAT HAPPENS NEXT');text('Your order has been received by the shop. Send the prepared WhatsApp message to confirm availability, delivery and payment with the seller.',11,400,muted);
  text('Payment is not recorded. This is an order receipt, not a payment confirmation.',10,500,accent);y+=15;text(`Shop contact: ${receipt.storePhone}`,10,400,muted);
  pages.forEach((canvas,index)=>{
-  const ctx=canvas.getContext('2d')!;ctx.fillStyle='#ded1e6';ctx.fillRect(52,height-72,516,1);ctx.fillStyle=muted;ctx.font='400 9px Inter, Arial, sans-serif';ctx.textBaseline='top';ctx.textAlign='left';ctx.fillText('Thank you for shopping.  /  Made with Lumé',52,height-54);ctx.textAlign='right';ctx.fillText(`${String(index+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}`,568,height-54);ctx.textAlign='left';
+  const ctx=canvas.getContext('2d')!;ctx.fillStyle='#ded1e6';ctx.fillRect(52,height-72,516,1);ctx.fillStyle=muted;ctx.font='400 9px Inter, Arial, sans-serif';ctx.textBaseline='top';ctx.textAlign='left';ctx.fillText('Thank you for shopping.  /  Made with Arrlo',52,height-54);ctx.textAlign='right';ctx.fillText(`${String(index+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}`,568,height-54);ctx.textAlign='left';
  });
  return pages;
 }
 
 export async function receiptPdfFromImages(receipt:OrderReceipt,images:string[]){
- const pdf=await PDFDocument.create();pdf.setTitle(`Order receipt ${receipt.id} · ${receipt.storeName}`);pdf.setAuthor(receipt.storeName);pdf.setCreator('Lumé');pdf.setSubject('Order received; seller confirmation and payment pending');
+ const pdf=await PDFDocument.create();pdf.setTitle(`Order receipt ${receipt.id} · ${receipt.storeName}`);pdf.setAuthor(receipt.storeName);pdf.setCreator('Arrlo');pdf.setSubject('Order received; seller confirmation and payment pending');
  for(const data of images){const image=await pdf.embedPng(data);const page=pdf.addPage([595.28,841.89]);page.drawImage(image,{x:0,y:0,width:595.28,height:841.89});}
  return pdf.save();
 }

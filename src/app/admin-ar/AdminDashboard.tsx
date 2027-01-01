@@ -540,7 +540,7 @@ function OverviewPanel({
           </div>
           <div className="mt-6 min-w-0" aria-live="polite">
             {loading ? (
-              <div className="lume-skeleton h-72 w-full" role="status" aria-label="Updating sales chart" />
+              <div className="arrlo-skeleton h-72 w-full" role="status" aria-label="Updating sales chart" />
             ) : (
               <div
                 className={`flex h-72 w-full min-w-0 items-end px-1 ${period === "month" ? "gap-1" : "gap-3"}`}

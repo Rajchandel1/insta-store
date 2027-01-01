@@ -1,6 +1,6 @@
-# Lumé V2 — frontend fixes
+# Arrlo V2 — frontend fixes
 
-This package is based on the previously supplied `lume-stabilized.zip`, not the current GitHub repository or any changes you made afterward. It retains the six existing storefront renderers, the Next.js stack and the LocalStorage key. Back up your current work and preserve original binary assets and environment files before merging.
+This package is based on the previously supplied `arrlo-stabilized.zip`, not the current GitHub repository or any changes you made afterward. It retains the six existing storefront renderers, the Next.js stack and the LocalStorage key. Back up your current work and preserve original binary assets and environment files before merging.
 
 ## Implemented
 

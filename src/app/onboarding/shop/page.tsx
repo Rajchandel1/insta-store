@@ -164,7 +164,7 @@ export default function ShopStep() {
         <div className="mt-6 flex items-center justify-between">
           <span className="text-xs text-ink/50">Saved when you continue</span>
           <AsyncButton onClick={next} disabled={!canContinue || pending || uploadingLogo} className="btn-primary px-6 py-3">
-            {pending ? <><span className="lume-spinner"/> Loading…</> : "Continue"}
+            {pending ? <><span className="arrlo-spinner"/> Loading…</> : "Continue"}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </AsyncButton>
         </div>

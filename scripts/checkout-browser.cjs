@@ -17,7 +17,7 @@ class Browser{
  assert.ok(shop,'A published store with an available product is needed for browser review.');
  const product=shop.products[0];
  const tabs=await(await fetch('http://localhost:9335/json')).json();const socket=new WebSocket(tabs.find(tab=>tab.type==='page').webSocketDebuggerUrl);await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});const b=new Browser(socket);
- const directory=fs.mkdtempSync(path.join(os.tmpdir(),'lume-receipt-download-'));
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'arrlo-receipt-download-'));
  let receipt,handOffs=0;const requests=[];let interceptionError;
  b.onEvent=message=>{if(message.method!=='Fetch.requestPaused')return;handle(message.params).catch(error=>{interceptionError=error;});};
  async function fulfill(id,status,value){await b.send('Fetch.fulfillRequest',{requestId:id,responseCode:status,responseHeaders:[{name:'Content-Type',value:'application/json'}],body:Buffer.from(JSON.stringify(value)).toString('base64')});}

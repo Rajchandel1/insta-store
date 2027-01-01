@@ -41,7 +41,7 @@ export default function LivePage() {
     catch { notify("Copy the link manually from the store URL above.","info"); }
   }
   async function shareInsta() {
-    if (navigator.share) { try { await navigator.share({ title: "My Lumé store", url: fullUrl }); return; } catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; } }
+    if (navigator.share) { try { await navigator.share({ title: "My Arrlo store", url: fullUrl }); return; } catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; } }
     await copy();
   }
 
@@ -49,7 +49,7 @@ export default function LivePage() {
     const r = await requestNotify();
     setAskNotify(false);
     if (r === "granted") {
-      try { new Notification("Lumé is ready!", { body: "Local order alerts are enabled." }); } catch {}
+      try { new Notification("Arrlo is ready!", { body: "Local order alerts are enabled." }); } catch {}
     }
   }
 

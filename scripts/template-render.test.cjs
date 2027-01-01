@@ -21,7 +21,7 @@ for(const theme of ['coquette','editorial','scrapbook','pop-club','botanical','s
  const contact=nav?.match(/<a\b[^>]*class="boutique-contact"[^>]*href="https:\/\/wa\.me\/919876543210"[^>]*>(.*?)<\/a>/s);
  assert.ok(contact,`${theme} navigation must link to the store's WhatsApp number`);
  assert.match(contact[1],/<span>[^<\s][^<]*<\/span>/, 'Contact link must have a visible label');
- assert.doesNotMatch(html,/class="(?:ed-index|sc-piece-number|sh-product-index|ed-volume|pop-burst)"/);
+ assert.doesNotMatch(html,/class="(?:ed-index|sc-piece-number|sh-product-index|ed-voarrlo|pop-burst)"/);
  assert.doesNotMatch(html,/THE COLLECTION \/ 01|VOL\. 01|OH<br/);
  assert.equal((html.match(/class="product-see"/g)||[]).length,store.products.length);
  if(theme!=='scrapbook')assert.ok(html.includes('href="https://www.instagram.com/my.shop/"'));

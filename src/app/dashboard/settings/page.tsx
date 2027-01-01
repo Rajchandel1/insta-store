@@ -238,13 +238,13 @@ export default function SettingsPage() {
             <AsyncButton onClick={enableNotify} className="btn-outline px-4 py-2 text-sm">Enable</AsyncButton>
           )}
           {notifPerm === "granted" && (
-            <AsyncButton onClick={() => { try { new Notification("Lumé test ping ✨", { body: "Notifications are working perfectly." }); } catch {} }} className="btn-outline px-4 py-2 text-sm">Test</AsyncButton>
+            <AsyncButton onClick={() => { try { new Notification("Arrlo test ping ✨", { body: "Notifications are working perfectly." }); } catch {} }} className="btn-outline px-4 py-2 text-sm">Test</AsyncButton>
           )}
         </div>
       </Card>
 
       {error&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{error}</p>}
-      {recentlySaved&&<div role="status" className="lume-saved-toast fixed bottom-24 left-3 right-3 z-50 rounded-2xl bg-emerald-700 p-4 text-white shadow-glow sm:left-auto sm:right-6 sm:w-80 lg:bottom-6"><strong>Changes saved</strong><p className="text-sm text-white/80">Your storefront settings are up to date.</p></div>}
+      {recentlySaved&&<div role="status" className="arrlo-saved-toast fixed bottom-24 left-3 right-3 z-50 rounded-2xl bg-emerald-700 p-4 text-white shadow-glow sm:left-auto sm:right-6 sm:w-80 lg:bottom-6"><strong>Changes saved</strong><p className="text-sm text-white/80">Your storefront settings are up to date.</p></div>}
       {isDirty && (
         <div className="v3-unsaved sticky bottom-24 z-20 rounded-3xl bg-ink p-4 text-cream shadow-glow lg:bottom-4"><div><strong>Unsaved changes</strong><p className="text-xs text-cream/70">Save to update your storefront.</p></div><div className="v3-unsaved-actions"><AsyncButton onClick={()=>{setStore(original);setError("");setLogoMode(original?.logoUrl?"image":"emoji")}} className="rounded-full bg-cream/10 px-4 py-3 text-sm">Discard</AsyncButton><AsyncButton disabled={uploadingLogo} onClick={save} className="rounded-full bg-cream px-5 py-3 text-sm font-medium text-ink">Save changes</AsyncButton></div></div>
       )}

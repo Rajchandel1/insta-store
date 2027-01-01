@@ -24,7 +24,7 @@ export default function ReceiptHost(){
  if(!receipt)return null;
  return <>{!open&&<AsyncButton className="receipt-reopen" onClick={()=>setOpen(true)}><ReceiptIcon/>Your receipt</AsyncButton>}{open&&<ShoppingDialog label="Your order receipt" onClose={close}><div className="receipt-panel">
   <div className="receipt-panel-heading"><div><span className="receipt-eyebrow">A LITTLE SOMETHING TO KEEP</span><h2>Your order, on paper.</h2><p>Saved with {receipt.storeName}. Keep a copy for yourself.</p></div><DialogCloseButton className="receipt-close" onClick={close} label="Close receipt" /></div>
-  <div className="receipt-machine" aria-hidden="true"><div className="receipt-machine-top"><span className="receipt-machine-light"/><span>LUMÉ / ORDER DESK</span><i/></div><div className="receipt-machine-slot"/></div>
+  <div className="receipt-machine" aria-hidden="true"><div className="receipt-machine-top"><span className="receipt-machine-light"/><span>ARRLO / ORDER DESK</span><i/></div><div className="receipt-machine-slot"/></div>
   <div className="receipt-output"><article className="receipt-paper" key={receipt.id}>
    <ReceiptLogo url={receipt.storeLogoUrl}/><h3>{receipt.storeName}</h3><p className="receipt-paper-subtitle">A good find. A little joy.</p>
    <div className="receipt-reference"><span>ORDER RECEIPT</span><strong>#{receipt.id.slice(-10).toUpperCase()}</strong><time dateTime={receipt.createdAt}>{new Date(receipt.createdAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</time></div>
@@ -32,7 +32,7 @@ export default function ReceiptHost(){
    <div className="receipt-total"><span>Order total</span><strong>{receiptAmount(receipt.totalMinor)}</strong></div>
    <div className="receipt-delivery"><span className="receipt-eyebrow">PREPARED FOR</span><strong>{receipt.customer.name}</strong><span>{receipt.customer.phone}</span><p>{receipt.customer.address}</p>{receipt.customer.notes&&<p className="receipt-note">Note: {receipt.customer.notes}</p>}</div>
    <p className="receipt-status"><span/>Order received · awaiting seller confirmation</p><p className="receipt-payment-note">Payment is not recorded. Confirm payment and delivery with the seller on WhatsApp.</p>
-   <div className="receipt-barcode" aria-hidden="true"/><p className="receipt-thanks">Thank you for shopping.</p><span className="receipt-powered">MADE WITH LUMÉ</span>
+   <div className="receipt-barcode" aria-hidden="true"/><p className="receipt-thanks">Thank you for shopping.</p><span className="receipt-powered">MADE WITH ARRLO</span>
   </article></div>
   <div className="receipt-actions"><AsyncButton className="receipt-download" onClick={async()=>{const {downloadReceipt}=await import('@/lib/receipt-pdf');await downloadReceipt(receipt);}}><ReceiptIcon/>Download receipt PDF</AsyncButton><a href={whatsappOrderUrl(receipt)} target="_blank" rel="noopener noreferrer">Open WhatsApp again ↗</a></div>
  </div></ShoppingDialog>}</>;

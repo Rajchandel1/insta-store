@@ -29,7 +29,7 @@ export default function OnboardingLayout({ children }: { children: React.ReactNo
               <path d="M12 2C9 6 6 8 6 13a6 6 0 0012 0c0-5-3-7-6-11z" fill="currentColor" />
             </svg>
           </span>
-          <span className="font-display text-xl">Lumé</span>
+          <span className="font-display text-xl">Arrlo</span>
         </Link>
         {!isCelebrate && (
           <div className="text-sm text-ink/60">

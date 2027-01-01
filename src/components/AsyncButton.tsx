@@ -20,5 +20,5 @@ export default function AsyncButton({onClick,children,disabled,busy=false,type='
   }catch(error){notify(error instanceof Error?error.message:'Unable to complete this action. Please retry.','error');}
   finally{running.current=false;setPending(false);}
  }
- return <button {...props} type={type} disabled={disabled||pending||busy||saving} aria-busy={pending||busy||undefined} onClick={click}>{(pending||busy)&&<span className="lume-spinner action-spinner" aria-hidden="true"/>}{children}</button>;
+ return <button {...props} type={type} disabled={disabled||pending||busy||saving} aria-busy={pending||busy||undefined} onClick={click}>{(pending||busy)&&<span className="arrlo-spinner action-spinner" aria-hidden="true"/>}{children}</button>;
 }

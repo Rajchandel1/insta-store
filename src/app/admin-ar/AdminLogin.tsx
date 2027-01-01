@@ -35,9 +35,9 @@ export default function AdminLogin() {
       <div aria-hidden className="orbs"><span /></div>
       <section className="glass relative z-10 w-full max-w-md rounded-[2rem] p-7 shadow-card sm:p-10">
         <div className="mb-8 flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink font-display text-2xl text-cream">L</span>
+          <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink font-display text-2xl text-cream">A</span>
           <div>
-            <p className="font-display text-2xl">Lumé</p>
+            <p className="font-display text-2xl">Arrlo</p>
             <p className="text-sm text-ink/60">Admin console</p>
           </div>
         </div>

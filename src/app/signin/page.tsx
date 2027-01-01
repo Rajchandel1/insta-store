@@ -14,7 +14,7 @@ export default function SignInPage(){const [loading,setLoading]=useState(false);
               <path d="M12 2C9 6 6 8 6 13a6 6 0 0012 0c0-5-3-7-6-11z" fill="currentColor" />
             </svg>
           </span>
-          <span className="font-display text-2xl">Lumé</span>
+          <span className="font-display text-2xl">Arrlo</span>
         </Link>
 
         <div className="m-auto w-full max-w-md py-12">
@@ -40,7 +40,7 @@ export default function SignInPage(){const [loading,setLoading]=useState(false);
           </span>
           <div>
             <div className="font-display text-5xl leading-tight">
-              &ldquo;I posted my Lumé link on Sunday.<br/>
+              &ldquo;I posted my Arrlo link on Sunday.<br/>
               A storefront that feels like my brand.&rdquo;
             </div>
             <div className="mt-4 text-cream/60">— Illustrative seller example</div>

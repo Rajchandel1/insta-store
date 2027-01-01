@@ -313,7 +313,7 @@ export default function AdminShopDetails({ id }: { id: string }) {
             {shop.logoUrl
               ? <button type="button" className="shrink-0 rounded-2xl focus-visible:outline-royal-500" onClick={() => setImagePreview({ src: shop.logoUrl!, alt: `${shop.name} logo` })} aria-label={`Preview ${shop.name} logo`}><ShopLogo logo={shop.logo} logoUrl={shop.logoUrl} name={shop.name} /></button>
               : <ShopLogo logo={shop.logo} logoUrl={null} name={shop.name} />}
-            <div className="min-w-0"><p className="truncate font-display text-2xl">Lumé admin</p><p className="truncate text-xs text-ink/55">Shop details</p></div>
+            <div className="min-w-0"><p className="truncate font-display text-2xl">Arrlo admin</p><p className="truncate text-xs text-ink/55">Shop details</p></div>
           </div>
           <button className="btn-outline" onClick={() => router.push("/admin-ar?section=stores")}>Back to shops</button>
         </header>

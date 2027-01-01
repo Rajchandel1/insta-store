@@ -1,4 +1,4 @@
-# Lumé frontend stabilization
+# Arrlo frontend stabilization
 
 This is a reconstructed source project from the supplied Repomix export. All six active storefront templates and the original Next.js/React architecture are retained.
 
