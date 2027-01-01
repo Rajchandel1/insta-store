@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const ts=require('typescript');
-function load(file,overrides={}){const m={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;const local=id=>{if(id in overrides)return overrides[id];if(id.startsWith('.'))return load(require('node:path').resolve(require('node:path').dirname(file),id+'.ts'),overrides);return require(id);};new Function('require','module','exports',code)(local,m,m.exports);return m.exports;}
+function load(file,overrides={}){const m={exports:{}};const code=ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText;const local=id=>{if(id in overrides)return overrides[id];if(id.startsWith('@/'))return load('src/'+id.slice(2)+'.ts',overrides);if(id.startsWith('.'))return load(require('node:path').resolve(require('node:path').dirname(file),id+'.ts'),overrides);return require(id);};new Function('require','module','exports',code)(local,m,m.exports);return m.exports;}
 const {databaseUrl}=load('src/server/db/connection.ts');
 const {prefixedSlug}=load('src/server/services/slug.ts');
 const {compressImage}=load('src/server/storage/optimize.ts');

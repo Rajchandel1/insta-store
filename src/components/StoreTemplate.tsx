@@ -7,6 +7,7 @@ import Botanical, { BotanicalProduct } from "./templates/Botanical";
 import Showroom, { ShowroomProduct } from "./templates/Showroom";
 import { resolveTemplate } from "./templates/registry";
 import type { TemplateProps, ProductPresentationProps } from "./templates/shared";
+import "./templates/template-copy-safety.css";
 export { templateInfo } from "./templates/registry";
 const renderers = { coquette: Coquette, editorial: Editorial, scrapbook: Scrapbook, "pop-club": PopClub, botanical: Botanical, showroom: Showroom };
 const productRenderers = { coquette: CoquetteProduct, editorial: EditorialProduct, scrapbook: ScrapbookProduct, "pop-club": PopClubProduct, botanical: BotanicalProduct, showroom: ShowroomProduct };

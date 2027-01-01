@@ -1,0 +1,42 @@
+.boutique [data-template-copy] {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.boutique [data-template-copy]:is(h2,p,figcaption) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.boutique a > [data-template-copy] {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.boutique .ed-shop-heading h2 > span[data-template-copy] {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  opacity: 1;
+}
+
+.boutique .pcx-hero h1 > [data-template-copy],
+.boutique .pcx-about-poster p > [data-template-copy] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.boutique .scm-section-index > [data-template-copy] {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.boutique .cql-divider > [data-template-copy],
+.boutique .pcx-ribbon > [data-template-copy] {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

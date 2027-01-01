@@ -1,0 +1,960 @@
+.boutique.boutique-scrapbook:has(> .scm) {
+  --bg-canvas: #F4F1E9;
+  --bg-surface: #FFFDF7;
+  --bg-elevated: #E5EBEB;
+  --text-primary: #244D70;
+  --text-secondary: #485D6C;
+  --border-subtle: #B8C9D1;
+  --border-strong: #718F9F;
+  --accent: #244D70 !important;
+  --accent-fg: #FFFDF7;
+  --grid-line: #CCD8DC;
+  --sticker-red: #B44235;
+  --sticker-peach: #D8A080;
+  --paper: var(--bg-canvas) !important;
+  --ink: var(--text-primary) !important;
+  --surface: var(--bg-surface) !important;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+.boutique-scrapbook:has(> .scm) > .boutique-appearance-toggle {
+  display: none !important;
+}
+
+.boutique-scrapbook .scm {
+  --gutter: 20px;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg-canvas);
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.scm :is(.scm-nav, .scm-hero, .scm-shop, .scm-about, .scm-footer, .scm-detail, .scm-reviews) {
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.scm .scm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.scm .scm-nav .boutique-brand {
+  flex: 1 1 130px;
+  min-width: 0;
+  font-family: var(--display);
+  font-size: clamp(20px, 5cqw, 30px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  color: var(--text-primary);
+}
+
+.boutique-scrapbook .scm a.boutique-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--border-subtle);
+  white-space: normal;
+}
+
+.scm .scm-nav .creator-chat-arrow {
+  display: none;
+}
+
+.scm .scm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding-block: 32px 40px;
+}
+
+.scm .scm-intro {
+  position: relative;
+  min-width: 0;
+}
+
+.scm .scm-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.scm .scm-kicker::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  background: var(--sticker-red);
+  border-radius: 50%;
+}
+
+.scm .scm-intro h1 {
+  position: relative;
+  max-width: 100%;
+  margin: 20px 0 16px;
+  font-family: var(--display);
+  font-size: clamp(44px, 12cqw, 94px);
+  font-weight: 400;
+  line-height: .98;
+  letter-spacing: -.065em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.scm .scm-intro p {
+  max-width: 420px;
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.scm .scm-intro-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boutique-scrapbook .scm a.scm-shop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--border-subtle);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.scm .scm-shop-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.scm .scm-handwriting {
+  font-family: var(--font-script, cursive);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.scm .scm-collection-note {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 12px;
+  font-size: 23px;
+  border: 1px solid var(--accent);
+  border-radius: 48% 46% 49% 44%;
+  transform: rotate(-3deg);
+}
+
+.scm .scm-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 16px 4px 8px;
+}
+
+.scm .scm-board-cover {
+  position: relative;
+  grid-column: 1 / 5;
+  grid-row: 1;
+  margin: 0;
+  padding: 7px 7px 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 3px 4px 0 color-mix(in srgb, var(--accent) 13%, transparent);
+  transform: rotate(-2deg);
+}
+
+.scm .scm-board-cover > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+}
+
+.scm .scm-board-cover figcaption {
+  position: relative;
+  padding: 10px 4px 4px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(13px, 3.8cqw, 18px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.scm .scm-tape {
+  position: absolute;
+  top: -9px;
+  left: 28%;
+  z-index: 2;
+  width: 45%;
+  height: 24px;
+  background: color-mix(in srgb, var(--border-subtle) 55%, var(--bg-surface) 30%);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+
+.scm .scm-board-side-note {
+  grid-column: 5 / 7;
+  grid-row: 1;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0 0;
+  text-align: center;
+}
+
+.scm .scm-board-side-note .scm-handwriting {
+  font-size: clamp(22px, 6cqw, 32px);
+  overflow-wrap: normal;
+}
+
+.scm .scm-doodle-arrow {
+  display: block;
+  width: 64px;
+  height: 64px;
+  max-width: 100%;
+  color: var(--accent);
+  overflow: visible;
+}
+
+.scm .scm-sticker {
+  display: none;
+}
+
+.scm .scm-board-item {
+  position: relative;
+  display: block;
+  min-width: 0;
+  padding: 5px 5px 9px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 2px 3px 0 color-mix(in srgb, var(--accent) 12%, transparent);
+  text-decoration: none;
+}
+
+.scm .scm-board-item-one {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  transform: rotate(-4deg);
+}
+
+.scm .scm-board-item-two {
+  grid-column: 4 / 7;
+  grid-row: 2;
+  margin-top: 8px;
+  border: 2px solid var(--accent);
+  transform: rotate(2deg);
+}
+
+.scm .scm-board-item > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.scm .scm-board-item > .scm-photo-label {
+  display: block;
+  padding: 6px 2px 0;
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.scm .scm-pin {
+  position: absolute;
+  z-index: 3;
+  top: -9px;
+  left: 50%;
+  right: auto;
+  width: 48%;
+  max-width: 76px;
+  height: 20px;
+  border: 0;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--border-subtle) 55%, var(--bg-surface) 30%);
+  clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 3% 25%);
+  transform: translateX(-50%) rotate(-6deg);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.scm .scm-board-item-two .scm-pin {
+  transform: translateX(-50%) rotate(7deg);
+}
+
+.scm .scm-pin::after {
+  content: none;
+}
+
+@container (min-width: 640px) {
+  .scm .scm-pin {
+    height: 24px;
+    top: -11px;
+  }
+}
+
+.scm .scm-board-caption {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 24px;
+  transform: rotate(-2deg);
+}
+
+.scm .scm-board-empty .scm-board-cover {
+  grid-column: 1 / 6;
+}
+
+.scm .scm-board-empty .scm-board-side-note {
+  grid-column: 6 / 7;
+}
+
+.scm .scm-board-empty .scm-board-side-note .scm-handwriting,
+.scm .scm-board-empty .scm-doodle-arrow {
+  display: none;
+}
+
+.scm .scm-shop {
+  padding-block: 24px 48px;
+  scroll-margin-top: 16px;
+}
+
+.scm .scm-section-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 10px;
+  border-top: 1px solid var(--border-strong);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  color: var(--text-primary);
+}
+
+.scm .scm-shop-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-block: 16px 20px;
+}
+
+.scm .scm-shop-heading h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(36px, 9cqw, 64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.scm .scm-shop-heading p {
+  margin: 6px 0 0;
+  font-size: 27px;
+}
+
+.boutique-scrapbook .scm .boutique-search {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 2px 2px 0 var(--border-subtle);
+}
+
+.boutique-scrapbook .scm .boutique-search input {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+.boutique-scrapbook .scm .boutique-search input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.boutique-scrapbook .scm .boutique-search:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.boutique-scrapbook .scm .boutique-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 16px;
+}
+
+.boutique-scrapbook .scm .boutique-categories button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  opacity: 1;
+  transform: none;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.boutique-scrapbook .scm .boutique-categories button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.scm .scm-result-count {
+  margin: 0 0 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.scm .scm-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.scm a.scm-product {
+  display: block;
+  min-width: 0;
+  height: 100%;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.scm .scm-product-paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--accent) 12%, transparent);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.scm .scm-product-photo {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.scm .scm-product-photo > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--bg-elevated);
+}
+
+.scm .scm-product:nth-child(4n + 2) .scm-product-photo {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.scm .scm-product:nth-child(4n + 3) .scm-product-photo::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: -4px;
+  left: 8px;
+  width: 36px;
+  height: 13px;
+  background: color-mix(in srgb, var(--sticker-peach) 66%, transparent);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.scm .scm-product-number {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  min-width: 28px;
+  padding: 3px 6px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.scm .scm-product-paper figcaption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 2px 2px;
+}
+
+.scm .scm-product-paper h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.scm .scm-product-paper .boutique-price {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.scm .scm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.scm .scm-badges:not(:has(.boutique-sold, .boutique-custom-badges > span)) {
+  display: none;
+}
+
+.boutique-scrapbook .scm .scm-badges .boutique-sold {
+  position: static;
+  padding: 4px 7px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 10px;
+}
+
+.boutique-scrapbook .scm .scm-badges .boutique-custom-badges {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.scm .scm-badges .boutique-custom-badges:empty {
+  display: none;
+}
+
+.boutique-scrapbook .scm .scm-badges .boutique-custom-badges > span {
+  padding: 3px 6px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.boutique-scrapbook .scm .scm-product-paper .product-see {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  margin: auto 0 0;
+  padding: 10px 2px;
+  gap: 5px;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.scm .scm-product-paper .product-see svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.scm .scm-about {
+  padding-block: 0 48px;
+}
+
+.scm .scm-letter {
+  position: relative;
+  margin-top: 20px;
+  padding: 28px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 4px 5px 0 var(--border-subtle);
+}
+
+.scm .scm-letter-decoration {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.scm .scm-letter-decoration span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sticker-peach);
+}
+
+.scm .scm-letter-decoration span:last-child {
+  background: var(--sticker-red);
+}
+
+.boutique-scrapbook .scm .scm-letter .boutique-story {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+}
+
+.scm .scm-letter .boutique-kicker {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.scm .scm-letter h2 {
+  margin: 10px 0 16px;
+  font-size: clamp(30px, 8cqw, 54px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.scm .scm-letter .boutique-story p {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.scm .scm-letter .boutique-story a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+
+.scm .scm-signature {
+  margin: 20px 0 0;
+  font-size: 32px;
+  transform: rotate(-2deg);
+  overflow-wrap: anywhere;
+}
+
+.scm .scm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.scm .scm-footer-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 28px;
+}
+
+.scm .scm-footer .boutique-brand {
+  font-size: 22px;
+}
+
+.scm .scm-footer .boutique-credit {
+  color: var(--text-secondary);
+  min-height: 44px;
+}
+
+.scm .scm-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-block: 24px 40px;
+}
+
+.scm .scm-detail-gallery {
+  position: relative;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: 4px 4px 0 var(--border-subtle);
+}
+
+.scm .scm-detail-gallery .scm-handwriting {
+  margin: 16px 0 4px;
+  text-align: center;
+}
+
+.scm .scm-detail-info {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  align-self: start;
+}
+
+.scm .scm-detail-info h1 {
+  font-size: clamp(30px, 8cqw, 54px);
+  line-height: 1.12;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.boutique-scrapbook .scm .product-order-button {
+  min-height: 48px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: 2px;
+  box-shadow: none;
+  transform: none;
+}
+
+.scm .scm-reviews {
+  padding-block: 0 40px;
+}
+
+.scm .scm-review-paper {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.boutique-scrapbook .scm .boutique-image-fallback {
+  min-height: 0;
+  opacity: 1;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.scm .boutique-image-fallback > span:last-child {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.boutique-scrapbook .scm :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@container (min-width: 350px) {
+  .scm .scm-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .scm .scm-product-paper h3 {
+    font-size: 18px;
+  }
+}
+
+@container (min-width: 640px) {
+  .boutique-scrapbook .scm {
+    --gutter: 32px;
+    background-size: 56px 56px;
+  }
+  .scm .scm-hero {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    padding-block: 48px 56px;
+  }
+  .scm .scm-intro h1 {
+    font-size: clamp(48px, 8cqw, 100px);
+  }
+  .scm .scm-board {
+    gap: 24px 12px;
+  }
+  .scm .scm-board-cover {
+    padding: 10px 10px 14px;
+  }
+  .scm .scm-board-item {
+    padding: 8px 8px 12px;
+  }
+  .scm .scm-products {
+    gap: 24px;
+  }
+  .scm .scm-product-paper {
+    padding: 12px;
+  }
+  .scm .scm-product-paper h3 {
+    font-size: 22px;
+  }
+  .scm .scm-letter {
+    padding: 40px;
+  }
+  .scm .scm-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 32px;
+  }
+}
+
+@container (min-width: 840px) {
+  .boutique-scrapbook .scm {
+    --gutter: 48px;
+  }
+  .scm .scm-hero {
+    gap: 56px;
+    padding-block: 56px 72px;
+  }
+  .scm .scm-board-side-note .scm-handwriting {
+    font-size: 38px;
+  }
+  .scm .scm-board-caption {
+    font-size: 32px;
+  }
+  .scm .scm-shop-heading {
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+  }
+  .boutique-scrapbook .scm .boutique-search {
+    width: 300px;
+    flex-shrink: 0;
+  }
+  .scm .scm-products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .scm .scm-shop {
+    padding-block: 32px 64px;
+  }
+  .scm .scm-letter {
+    padding: 48px 56px;
+  }
+}
+
+@container (min-width: 1200px) {
+  .boutique-scrapbook .scm {
+    --gutter: 64px;
+    background-size: 72px 72px;
+  }
+  .scm .scm-hero {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 80px;
+    padding-block: 72px 88px;
+  }
+  .scm .scm-board {
+    max-width: 650px;
+    justify-self: end;
+  }
+  .scm .scm-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .scm .scm-detail {
+    gap: 48px;
+    padding-block: 48px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scm a.scm-shop-link:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--border-strong);
+  }
+  .scm a.scm-product:hover .scm-product-paper {
+    border-color: var(--accent);
+    box-shadow: 4px 5px 0 var(--border-subtle);
+  }
+  .scm a.scm-product:hover .boutique-photo img {
+    transform: scale(1.035);
+  }
+  .scm a.scm-product:hover .product-see {
+    background: var(--bg-elevated);
+  }
+  .scm a.scm-board-item:hover {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scm *, .scm *::before, .scm *::after {
+    animation-duration: .01ms !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .scm a.scm-product:hover .boutique-photo img,
+  .scm a.scm-shop-link:hover,
+  .scm a.boutique-contact:hover {
+    transform: none;
+  }
+}

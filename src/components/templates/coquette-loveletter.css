@@ -1,0 +1,873 @@
+.boutique.boutique-coquette:has(> .cql) {
+  --bg-canvas: #FFF8F6;
+  --bg-surface: #FFFDFC;
+  --bg-elevated: #FBE8ED;
+  --text-primary: #542431;
+  --text-secondary: #76505A;
+  --border-subtle: #E9CDD5;
+  --border-strong: #B8798B;
+  --accent: #A6294D !important;
+  --accent-fg: #FFFDFC;
+  --pink: #EBA4B9;
+  --pink-soft: #F9DCE5;
+  --pink-medium: #D87D9B;
+  --cherry: #A6294D;
+  --butter: #F9E7AF;
+  --mint: #DCECE2;
+  --paper: var(--bg-canvas) !important;
+  --ink: var(--text-primary) !important;
+  --surface: var(--bg-surface) !important;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: light;
+}
+
+.boutique-coquette:has(> .cql) > .boutique-appearance-toggle {
+  display: none !important;
+}
+
+.boutique-coquette .cql {
+  --cq-gutter: 20px;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.cql .cql-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--cq-gutter);
+  box-sizing: border-box;
+}
+
+.cql .cql-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+}
+
+.cql .cql-nav .boutique-brand {
+  flex: 1 1 120px;
+  min-width: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(23px, 6cqw, 34px);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  color: var(--cherry);
+}
+
+.cql .cql-nav-links {
+  display: none;
+  align-items: center;
+  gap: 24px;
+}
+
+.cql .cql-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.boutique-coquette .cql a.boutique-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--pink-soft);
+  color: var(--cherry);
+  border: 1px solid var(--border-strong);
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: normal;
+  box-shadow: none;
+}
+
+.cql .cql-nav .creator-chat-arrow { display: none; }
+
+.cql .cql-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding-block: 36px 40px;
+}
+
+.cql .cql-hero-copy {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+}
+
+.cql .cql-love-note {
+  display: inline-block;
+  padding: 5px 16px;
+  border-radius: 48% 52% 46% 54%;
+  background: var(--pink-soft);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-script), cursive;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--cherry);
+  transform: rotate(-5deg);
+}
+
+.cql .cql-hero h1 {
+  margin: 16px 0 18px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(44px, 12cqw, 108px);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.02;
+  letter-spacing: -.06em;
+  color: var(--cherry);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.cql .cql-hero-copy > p {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.boutique-coquette .cql a.cql-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 12px 24px;
+  border: 1px solid var(--cherry);
+  border-radius: 40px;
+  background: var(--cherry);
+  color: var(--accent-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.cql .cql-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.cql .cql-bow {
+  display: block;
+  width: 76px;
+  height: auto;
+  color: var(--pink-medium);
+  pointer-events: none;
+}
+
+.cql .cql-photo-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 8px 8px;
+}
+
+.cql .cql-photo-scene::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 10px 0 24px;
+  border-radius: 44% 44% 14% 14%;
+  background-color: var(--pink-soft);
+  background-image: repeating-linear-gradient(0deg, transparent 0 24px, color-mix(in srgb, var(--pink-medium) 18%, transparent) 24px 25px);
+  pointer-events: none;
+}
+
+.cql .cql-cover {
+  position: relative;
+  grid-column: 1 / 9;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 120px 120px 18px 18px;
+  background: var(--bg-surface);
+  box-shadow: 3px 5px 0 color-mix(in srgb, var(--cherry) 9%, transparent);
+}
+
+.cql .cql-photo-scene-layered .cql-cover {
+  grid-column: 1 / 8;
+}
+
+.cql .cql-cover > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/4.5;
+  border-radius: 112px 112px 10px 10px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.cql .cql-cover figcaption {
+  padding: 12px 4px 2px;
+  font-family: var(--font-script), cursive;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--cherry);
+  text-align: center;
+}
+
+.cql .cql-cover > .cql-bow {
+  position: absolute;
+  z-index: 3;
+  top: -23px;
+  left: 50%;
+  width: 82px;
+  transform: translateX(-50%) rotate(-7deg);
+}
+
+.cql .cql-heart-doodle {
+  display: block;
+  width: 70px;
+  height: auto;
+  color: var(--cherry);
+  pointer-events: none;
+}
+
+.cql .cql-photo-scene > .cql-heart-doodle {
+  position: absolute;
+  z-index: 2;
+  right: -4px;
+  top: 8px;
+  width: 58px;
+  transform: rotate(12deg);
+}
+
+.cql a.cql-mini-photo {
+  position: relative;
+  grid-column: 5 / 9;
+  grid-row: 2;
+  display: block;
+  min-width: 0;
+  padding: 6px;
+  margin-top: 0;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 2px 3px 0 var(--pink);
+  transform: rotate(4deg);
+  text-decoration: none;
+}
+
+.cql .cql-mini-photo > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+
+.cql .cql-mini-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 3px 2px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cql .cql-mini-caption .cql-arrow { width: 14px; height: 14px; }
+
+.cql .cql-scene-note {
+  grid-column: 1 / 5;
+  grid-row: 2;
+  align-self: center;
+  padding: 12px 4px;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(24px, 7cqw, 38px);
+  line-height: 1.2;
+  color: var(--cherry);
+  transform: rotate(-5deg);
+  text-align: center;
+}
+
+.cql .cql-photo-scene:not(.cql-photo-scene-layered) .cql-scene-note {
+  grid-column: 1 / 9;
+  padding: 8px 4px 0;
+}
+
+.cql .cql-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 13px var(--cq-gutter);
+  border-block: 1px solid var(--border-strong);
+  background: var(--pink-soft);
+  color: var(--cherry);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
+}
+
+.cql .cql-divider-heart { font-size: 17px; line-height: 1; }
+
+.cql .cql-shop {
+  padding-block: 36px 48px;
+  scroll-margin-top: 16px;
+}
+
+.cql .cql-shop-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.cql .cql-shop-heading h2 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(36px, 9cqw, 72px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.cql .cql-shop-heading h2 em { color: var(--cherry); font-weight: 400; }
+
+.cql .cql-shop-heading p {
+  margin: 8px 0 0;
+  font-family: var(--font-script), cursive;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--cherry);
+}
+
+.boutique-coquette .cql .boutique-search {
+  width: 100%;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 40px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.boutique-coquette .cql .boutique-search input {
+  width: 100%;
+  min-height: 46px;
+  font-size: 16px;
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.boutique-coquette .cql .boutique-search input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.boutique-coquette .cql .boutique-categories {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 16px;
+}
+
+.boutique-coquette .cql .boutique-categories button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 30px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.boutique-coquette .cql .boutique-categories button[aria-pressed='true'] {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: var(--accent-fg);
+}
+
+.boutique-coquette .cql .boutique-category-select select {
+  border-radius: 24px;
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.cql .cql-results {
+  margin: 0 0 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cql .cql-products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px 14px;
+}
+
+.cql a.cql-product {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.cql .cql-product-frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+}
+
+.cql .cql-product-photo {
+  position: relative;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px 16px 6px 6px;
+  background: var(--pink-soft);
+}
+
+.cql .cql-product:nth-child(3n + 2) .cql-product-photo { background: var(--butter); }
+.cql .cql-product:nth-child(3n + 3) .cql-product-photo { background: var(--mint); }
+
+.cql .cql-product-photo > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/4.6;
+  background: var(--bg-surface);
+  border-radius: 10px 10px 3px 3px;
+  overflow: hidden;
+}
+
+.cql .cql-product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+
+.cql .cql-product-photo > .cql-bow {
+  position: absolute;
+  z-index: 2;
+  width: 38px;
+  right: 8px;
+  top: -12px;
+  transform: rotate(8deg);
+}
+
+.cql .cql-product-frame figcaption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 2px 0;
+}
+
+.cql .cql-product-frame h3 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(18px, 3cqw, 25px);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.cql .cql-product-frame .boutique-price {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cherry);
+}
+
+.cql .cql-availability {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.cql .cql-availability:not(:has(.boutique-sold, .boutique-custom-badges > span)) { display: none; }
+
+.boutique-coquette .cql .cql-availability .boutique-sold {
+  position: static;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--cherry);
+  color: var(--accent-fg);
+  font-size: 10px;
+}
+
+.boutique-coquette .cql .cql-availability .boutique-custom-badges {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+}
+
+.boutique-coquette .cql .cql-availability .boutique-custom-badges:empty { display: none; }
+
+.boutique-coquette .cql .cql-availability .boutique-custom-badges > span {
+  padding: 4px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--pink-soft);
+  color: var(--text-primary);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.boutique-coquette .cql .cql-product-frame .product-see {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin: auto 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 30px;
+  background: var(--pink-soft);
+  color: var(--cherry);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.cql .cql-product-frame .product-see svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.cql .cql-about {
+  position: relative;
+  padding-block: 32px 48px;
+  background: var(--pink-soft);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.cql .cql-letter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 36px 24px 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px 20px 50px 20px;
+  background-color: var(--bg-surface);
+  background-image: repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--pink) 12%, transparent) 27px 28px);
+  box-shadow: 5px 5px 0 color-mix(in srgb, var(--pink-medium) 24%, transparent);
+}
+
+.cql .cql-letter > .cql-bow {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  width: 76px;
+  transform: translateX(-50%);
+}
+
+.cql .cql-letter-copy { min-width: 0; }
+
+.cql .cql-letter-copy h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 8cqw, 62px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.cql .cql-letter-copy h2 em { color: var(--cherry); font-weight: 400; }
+
+.cql .cql-letter-copy > p {
+  margin: 0 0 20px;
+  max-width: 600px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.cql .cql-letter-photo {
+  position: relative;
+  width: min(100%, 300px);
+  justify-self: center;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--pink-soft);
+  transform: rotate(3deg);
+}
+
+.cql .cql-letter-photo > .boutique-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 6px;
+}
+
+.cql .cql-letter-photo figcaption {
+  padding: 10px 4px 4px;
+  font-family: var(--font-script), cursive;
+  font-size: 24px;
+  color: var(--cherry);
+  text-align: center;
+}
+
+.cql .cql-letter-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.cql .cql-letter-links > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--cherry);
+}
+
+.cql .cql-signature {
+  margin-top: 24px;
+  font-family: var(--font-script), cursive;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--cherry);
+}
+
+.cql .cql-footer {
+  padding-block: 32px 24px;
+  text-align: center;
+}
+
+.cql .cql-footer > .cql-bow { width: 52px; margin: 0 auto 12px; }
+
+.cql .cql-footer .boutique-brand {
+  justify-content: center;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-style: italic;
+  color: var(--cherry);
+}
+
+.cql .cql-footer-note {
+  margin: 12px 0 20px;
+  font-family: var(--font-script), cursive;
+  font-size: 25px;
+  color: var(--cherry);
+}
+
+.cql .cql-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.cql .cql-footer-links > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.cql .cql-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding-block: 32px 40px;
+}
+
+.cql .cql-detail-gallery {
+  position: relative;
+  min-width: 0;
+  padding: 10px;
+  background: var(--pink-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+}
+
+.cql .cql-detail-gallery > .cql-bow {
+  position: absolute;
+  top: -23px;
+  left: 50%;
+  width: 76px;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.cql .cql-detail-gallery .product-gallery-main { overflow: hidden; border-radius: 12px; }
+
+.cql .cql-detail-caption {
+  margin: 16px 0 4px;
+  font-family: var(--font-script), cursive;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--cherry);
+  text-align: center;
+}
+
+.cql .cql-detail-info { min-width: 0; }
+
+.cql .cql-detail-info h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 8cqw, 64px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--cherry);
+  text-wrap: balance;
+}
+
+.boutique-coquette .cql .product-order-button {
+  min-height: 48px;
+  border-radius: 30px;
+  background: var(--cherry);
+  color: var(--accent-fg);
+  box-shadow: none;
+}
+
+.cql .product-review-button {
+  min-height: 44px;
+  border-radius: 30px;
+  color: var(--cherry);
+  border-color: var(--cherry);
+}
+
+.cql .cql-reviews {
+  padding-block: 24px 40px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.boutique-coquette .cql .boutique-image-fallback {
+  min-height: 0;
+  opacity: 1;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+}
+
+.cql .boutique-image-fallback > span { font-size: 13px; line-height: 1.5; }
+
+.boutique-coquette .cql :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--cherry);
+  outline-offset: 4px;
+}
+
+@container (min-width: 350px) {
+  .cql .cql-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 640px) {
+  .boutique-coquette .cql { --cq-gutter: 32px; }
+  .cql .cql-nav-links { display: flex; }
+  .cql .cql-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-block: 56px 48px; }
+  .cql .cql-hero-copy { text-align: left; }
+  .cql .cql-hero-copy > p { margin-inline: 0; }
+  .cql .cql-hero h1 { font-size: clamp(50px, 9cqw, 96px); }
+  .cql .cql-cover { padding: 12px; }
+  .cql .cql-cover > .boutique-photo { aspect-ratio: 4/4.5; }
+  .cql .cql-photo-scene > .cql-heart-doodle { width: 80px; }
+  .cql .cql-products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+  .cql .cql-product-photo { padding: 10px; }
+  .cql .cql-product-photo > .cql-bow { width: 48px; }
+  .cql .cql-letter { padding: 48px 36px; }
+  .cql .cql-letter-with-photo { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; }
+  .cql .cql-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+
+@container (min-width: 900px) {
+  .boutique-coquette .cql { --cq-gutter: 48px; }
+  .cql .cql-hero { gap: 64px; padding-block: 72px 64px; }
+  .cql .cql-hero h1 { font-size: clamp(74px, 8.5cqw, 110px); }
+  .cql .cql-hero-copy > p { font-size: 16px; }
+  .cql .cql-photo-scene { padding-inline: 16px; }
+  .cql .cql-cover > .cql-bow { width: 110px; top: -32px; }
+  .cql .cql-shop { padding-block: 56px 72px; }
+  .cql .cql-shop-heading { flex-direction: row; align-items: end; justify-content: space-between; }
+  .boutique-coquette .cql .boutique-search { width: 300px; flex-shrink: 0; }
+  .cql .cql-products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .cql .cql-about { padding-block: 56px 64px; }
+  .cql .cql-letter { padding: 56px; }
+  .cql .cql-letter-with-photo { gap: 56px; }
+  .cql .cql-detail { gap: 56px; padding-block: 48px; }
+}
+
+@container (min-width: 1200px) {
+  .boutique-coquette .cql { --cq-gutter: 64px; }
+  .cql .cql-hero { gap: 80px; }
+  .cql .cql-hero h1 { font-size: clamp(96px, 8cqw, 120px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cql a.cql-primary:hover { transform: translateY(-2px); background: var(--text-primary); }
+  .cql a.cql-product:hover .boutique-photo img { transform: scale(1.035); }
+  .boutique-coquette .cql a.cql-product:hover .product-see { background: var(--cherry); color: var(--accent-fg); }
+  .cql .boutique-categories button:not([aria-pressed='true']):hover { background: var(--pink-soft); }
+  .cql a.cql-mini-photo:hover { outline: 2px solid var(--cherry); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cql *, .cql *::before, .cql *::after { animation-duration: .01ms !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+  .cql a.cql-primary:hover, .cql a.cql-product:hover .boutique-photo img, .cql a.boutique-contact:hover { transform: none; }
+}

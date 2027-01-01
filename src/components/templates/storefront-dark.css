@@ -1,0 +1,74 @@
+.boutique-appearance-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 40;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid color-mix(in srgb,var(--ink) 24%,transparent);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 18px rgb(20 15 25 / 14%);
+  cursor: pointer;
+  transition: transform .2s ease,background-color .2s ease;
+}
+.boutique-appearance-toggle:hover { transform: translateY(-2px); }
+.boutique-appearance-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.boutique[data-storefront-mode='dark'] {
+  color-scheme: dark;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+.boutique[data-storefront-mode='dark'] :is(.boutique-story,.boutique-image-fallback,.product-detail,.detail-nav,.boutique-search) {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: color-mix(in srgb,var(--ink) 22%,transparent);
+}
+.boutique[data-storefront-mode='dark'] :is(.boutique-brand,.boutique-price,.boutique-kicker,.boutique-credit,.boutique-empty,.product-see) {
+  color: var(--ink);
+}
+.boutique[data-storefront-mode='dark'] :is(input,textarea,select) {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: color-mix(in srgb,var(--ink) 25%,transparent);
+}
+.boutique[data-storefront-mode='dark'] :is(input,textarea)::placeholder {
+  color: color-mix(in srgb,var(--ink) 75%,var(--paper));
+  opacity: 1;
+}
+.boutique[data-storefront-mode='dark'] .boutique-categories button {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: color-mix(in srgb,var(--ink) 25%,transparent);
+}
+.boutique[data-storefront-mode='dark'] :is(.boutique-categories button[aria-pressed='true'],.boutique-contact,.product-order-button) {
+  background-color: var(--accent);
+  color: var(--paper);
+}
+.boutique[data-storefront-mode='dark'] :is(.boutique-sold,.boutique-custom-badges span) {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.boutique[data-storefront-mode='dark'] :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.boutique[data-storefront-mode='dark'] .boutique-appearance-toggle {
+  background-color: var(--surface);
+  color: var(--accent);
+}
+@media(max-width:640px) {
+  .boutique-appearance-toggle {
+    right: 16px;
+    bottom: calc(88px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .boutique-appearance-toggle { transition: none; }
+  .boutique-appearance-toggle:hover { transform: none; }
+}

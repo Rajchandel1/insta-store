@@ -45,7 +45,18 @@ export default function ThemeStep() {
         <div className="mt-6 rounded-3xl bg-white p-5"><HeroImageEditor value={store.banner} position={store.bannerPosition} onChange={banner=>setStore({...store,banner})} onPositionChange={bannerPosition=>setStore({...store,bannerPosition})}/></div>
 
         {/* Themes */}
-        <div className="mt-6"><ThemePicker store={store} value={selected} onSelect={setSelected}/></div>
+        <div className="mt-6">
+          <ThemePicker
+            store={store}
+            value={selected}
+            onSelect={(theme, content) => {
+              setSelected(theme);
+              if (content !== undefined) {
+                setStore(current => current ? { ...current, templateContent: content } : current);
+              }
+            }}
+          />
+        </div>
 
         <div className="mt-8 flex items-center justify-between">
           <AsyncButton onClick={() => router.push("/onboarding/shop")} className="btn-ghost px-4 py-2 text-sm">← Back</AsyncButton>

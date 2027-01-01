@@ -1,4 +1,5 @@
 "use client";
+import "./dashboard-theme.css";
 import AsyncButton from "@/components/AsyncButton";
 import Link from "next/link";
 import {signOut} from "next-auth/react";
@@ -23,6 +24,34 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [askNotify, setAskNotify] = useState(false);
   const lastOrderCount = useRef<number>(-1);
   const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncTheme() {
+      let saved: string | null = null;
+      try { saved = localStorage.getItem("lume:dashboard-theme"); } catch {}
+      setTheme(saved === "dark" || saved === "light" ? saved : media.matches ? "dark" : "light");
+    }
+    syncTheme();
+    media.addEventListener("change", syncTheme);
+    window.addEventListener("storage", syncTheme);
+    return () => {
+      media.removeEventListener("change", syncTheme);
+      window.removeEventListener("storage", syncTheme);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-lume-dashboard-theme", theme);
+    return () => document.documentElement.removeAttribute("data-lume-dashboard-theme");
+  }, [theme]);
+
+  function toggleTheme() {
+    const next = theme === "light" ? "dark" : "light";
+    setTheme(next);
+    try { localStorage.setItem("lume:dashboard-theme", next); } catch {}
+  }
 
   useEffect(() => {
     const s = loadStore();
@@ -70,7 +99,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (!store) return <PageLoading/>;
 
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <div className="lume-dashboard min-h-screen bg-cream text-ink" data-theme={theme}>
       {/* Side nav (desktop) */}
       <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-ink/5 bg-white/60 p-5 backdrop-blur lg:flex">
         <Link href="/" className="flex min-w-0 items-center gap-2">
@@ -79,6 +108,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </span>
           <span className="font-display text-xl">Lumé</span>
         </Link>
+        <div className="mt-6">
+          <ThemeToggle theme={theme} onToggle={toggleTheme}/>
+        </div>
         <AsyncButton className="btn-outline mt-4 px-3 py-2" onClick={()=>signOut({redirectTo:"/signin"})}>Sign out</AsyncButton><nav className="mt-8 space-y-1">
           {TABS.map((t) => {
             const active = path === t.href || (t.href !== "/dashboard" && path.startsWith(t.href));
@@ -107,7 +139,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="-mt-0.5 truncate font-display text-base">{store.name}</div>
           </div>
         </div>
-        <Link href={`/${store.slug}`} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-medium text-royal-700">View live →</Link>
+        <div className="flex shrink-0 items-center gap-3">
+          <ThemeToggle theme={theme} onToggle={toggleTheme} compact/>
+          <Link href={`/${store.slug}`} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs font-medium text-royal-700">View live →</Link>
+        </div>
       </header>
 
       {askNotify && (
@@ -149,6 +184,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
     </div>
   );
+}
+
+function ThemeToggle({theme,onToggle,compact=false}:{theme:"light"|"dark";onToggle:()=>void;compact?:boolean}) {
+  const dark = theme === "dark";
+  return <button type="button" className={`lume-theme-toggle ${compact ? "lume-theme-toggle-compact" : ""}`} onClick={onToggle} role="switch" aria-checked={dark} aria-label="Dark mode" title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+    {!compact && <span className="lume-theme-label">{dark ? "Dark mode" : "Light mode"}</span>}
+    <span className="lume-theme-track" aria-hidden="true">
+      <span className="lume-theme-sun"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg></span>
+      <span className="lume-theme-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg></span>
+    </span>
+  </button>;
 }
 
 function HomeIcon() { return <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8M5 10v10h14V10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>; }

@@ -6,8 +6,17 @@ import {HttpError} from "@/server/http/errors";
 import {prefixedSlug} from "./slug";
 export async function readSeller(userId:string){const s=await ownedStore(userId);return s?serialize(s,true):null;}
 export async function updateSeller(userId:string,input:unknown){
- const {products,categories,orders,revision,published,...settings}=snapshot.parse(input);
- const data={...settings,instagram:settings.instagram??null,logo:settings.logo??null,logoUrl:settings.logoUrl??null,banner:settings.banner??null,bannerPosition:settings.bannerPosition??null,about:settings.about??null};
+ const {products,categories,orders,revision,published,templateContent,...settings}=snapshot.parse(input);
+ const data={
+  ...settings,
+  instagram:settings.instagram??null,
+  logo:settings.logo??null,
+  logoUrl:settings.logoUrl??null,
+  banner:settings.banner??null,
+  bannerPosition:settings.bannerPosition??null,
+  about:settings.about??null,
+  ...(templateContent !== undefined ? {templateContent} : {})
+ };
  return db.$transaction(async tx=>{
   await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
   let s=await tx.store.findFirst({where:{members:{some:{userId,role:"OWNER"}}},orderBy:{createdAt:"asc"}});

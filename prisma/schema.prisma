@@ -62,6 +62,7 @@ model Store {
   bannerPosition String?
   theme String
   about String?
+  templateContent Json @default("{}")
   currency String @default("₹")
   published Boolean @default(false)
   revision Int @default(0)

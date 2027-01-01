@@ -76,6 +76,7 @@ export type Store = {
   bannerPosition?: "center" | "top" | "bottom";
   theme: Theme;
   about?: string;
+  templateContent?: import("./template-content").TemplateContent;
   currency: string;
   products: Product[];
   categories: string[];
@@ -218,12 +219,12 @@ export const themes: Record<Theme, {
   /** ribbon color used behind store name in centered hero */
   ribbon: string;
 }> = {
-  coquette: { label: "Coquette", vibe: "Romantic · Handmade", bg: "#fff6f2", surface: "#fffcf8", text: "#663d48", accent: "#93465c", fontDisplay: "var(--font-display)", preview: "#f4dbe1", ribbon: "#f4dbe1" },
+  coquette: { label: "Coquette", vibe: "Romantic · Playful", bg: "#FFF8F6", surface: "#FFFDFC", text: "#542431", accent: "#A6294D", fontDisplay: "var(--font-display)", preview: "#F9DCE5", ribbon: "#EBA4B9" },
   editorial: { label: "Editorial", vibe: "Luxury · Magazine", bg: "#f4f1e9", surface: "#ffffff", text: "#242420", accent: "#242420", fontDisplay: "var(--font-display)", preview: "#e8e3d8", ribbon: "#e8e3d8" },
   scrapbook: { label: "Scrapbook", vibe: "Personal · Creative", bg: "#f3ebdc", surface: "#fffdf6", text: "#514536", accent: "#7c4838", fontDisplay: "var(--font-display)", preview: "#e9dcc3", ribbon: "#e9dcc3" },
   "pop-club": { label: "Pop Club", vibe: "Expressive · Graphic", bg: "#f5f04d", surface: "#fffdf4", text: "#212127", accent: "#212127", fontDisplay: "var(--font-sans)", preview: "#c8b5f4", ribbon: "#f09fc7" },
   botanical: { label: "Botanical", vibe: "Earthy · Artisan", bg: "#f0f1e5", surface: "#fffef5", text: "#34482f", accent: "#405b36", fontDisplay: "var(--font-display)", preview: "#d5ddc5", ribbon: "#d5ddc5" },
-  showroom: { label: "Showroom", vibe: "Immersive · Lookbook", bg: "#edf1f3", surface: "#ffffff", text: "#253841", accent: "#253841", fontDisplay: "var(--font-sans)", preview: "#cbd9df", ribbon: "#cbd9df" },
+  showroom: { label: "Showroom", vibe: "Minimal · Contemporary", bg: "#FAF9F6", surface: "#FFFFFF", text: "#22231F", accent: "#333D30", fontDisplay: "var(--font-sans)", preview: "#EAE8E1", ribbon: "#D9DED1" },
   social: { label: "Social", vibe: "Visual · Creator", bg: "#fafafa", surface: "#ffffff", text: "#26242c", accent: "#593ca3", fontDisplay: "var(--font-sans)", preview: "#e8e0f3", ribbon: "#e8e0f3" },
   ivory: {
     label: "Ivory", vibe: "Aesthetic · Minimal",

@@ -50,7 +50,13 @@ export default function SettingsPage() {
     if(!validMobile(store.phone)){setError("Enter a valid 10-digit mobile number.");return;}
     if(store.name.trim().length<2 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(store.slug) || ["dashboard","onboarding","signin","privacy","terms","s","api","admin","admin-ar","settings","store"].includes(store.slug)){setError("Enter a shop name and a valid, non-reserved store link.");return;}
     const latest=loadStore(); if(!latest){setError("Store no longer exists.");return;}
-    const updated={...store,revision:latest.revision,products:latest.products,categories:latest.categories,orders:latest.orders};
+    const initialText = JSON.stringify(original?.templateContent ?? {});
+    const textChanged = JSON.stringify(store.templateContent ?? {}) !== initialText;
+    if (textChanged && JSON.stringify(latest.templateContent ?? {}) !== initialText) {
+      setError("Template text changed in another session. Reload Settings before saving to avoid overwriting those changes.");
+      return;
+    }
+    const updated={...store,templateContent:textChanged?store.templateContent:latest.templateContent,revision:latest.revision,products:latest.products,categories:latest.categories,orders:latest.orders};
     if (!await saveStore({...updated,phone:indianPhone(updated.phone)})) return; const saved=loadStore() ?? updated;const editable={...saved,phone:existingMobile(saved.phone)};setStore(editable);setOriginal(editable);
     setSavedAt(Date.now());
   }
@@ -121,10 +127,91 @@ export default function SettingsPage() {
         <Field label="Instagram link"><input type="url" placeholder="https://www.instagram.com/yourshop/" className="input" value={store.instagram || ""} onChange={(e) => set("instagram", e.target.value)} /></Field>
       </Card>
 
-      <Card title="Store template"><ThemePicker store={store} value={store.theme} onSelect={theme=>set("theme",theme)}/></Card>
+      <Card title="Store template">
+        <ThemePicker
+          store={store}
+          value={store.theme}
+          onSelect={async (theme, content) => {
+            setError("");
+
+            if (content === undefined) {
+              setStore(current => current ? { ...current, theme } : current);
+              return true;
+            }
+
+            const latest = loadStore();
+            if (!latest) {
+              throw new Error("Your store could not be loaded. Please reload Settings and try again.");
+            }
+
+            const sameText = (left: Record<string, string> = {}, right: Record<string, string> = {}) => {
+              const keys = new Set([...Object.keys(left), ...Object.keys(right)]);
+              return [...keys].every(key => left[key] === right[key]);
+            };
+
+            const initialText = original?.templateContent?.[theme] ?? {};
+            const latestText = latest.templateContent?.[theme] ?? {};
+            const desiredText = content[theme] ?? {};
+            const textChanged = !sameText(initialText, desiredText);
+
+            if (textChanged && !sameText(initialText, latestText) && !sameText(latestText, desiredText)) {
+              throw new Error("This template was edited in another session. Reload Settings before saving to avoid overwriting those changes.");
+            }
+
+            const nextTemplateContent = { ...(latest.templateContent ?? {}) };
+            const selectedText = textChanged ? desiredText : latestText;
+
+            if (Object.keys(selectedText).length) {
+              nextTemplateContent[theme] = { ...selectedText };
+            } else {
+              delete nextTemplateContent[theme];
+            }
+
+            const updated: Store = {
+              ...latest,
+              theme,
+              templateContent: nextTemplateContent
+            };
+
+            if (!await saveStore(updated)) return false;
+
+            const saved = loadStore();
+            if (!saved || saved.theme !== theme || !sameText(saved.templateContent?.[theme], selectedText)) {
+              throw new Error("The server did not return the saved template changes. Please check your database migration and server configuration before retrying.");
+            }
+
+            const savedTemplateSettings = {
+              theme: saved.theme,
+              templateContent: saved.templateContent ?? {},
+              revision: saved.revision,
+              published: saved.published,
+              products: saved.products,
+              categories: saved.categories,
+              orders: saved.orders
+            };
+
+            setStore(current => current ? { ...current, ...savedTemplateSettings } : current);
+            setOriginal(current => current ? { ...current, ...savedTemplateSettings } : current);
+            setSavedAt(Date.now());
+            notify(saved.published ? "Template saved. Your live storefront is updated." : "Template saved successfully.", "success");
+            return true;
+          }}
+        />
+      </Card>
 
       <Card title="Storefront cover"><HeroImageEditor value={store.banner} position={store.bannerPosition} onChange={banner=>set("banner",banner)} onPositionChange={position=>set("bannerPosition",position)}/></Card>
-      <Card title="Live storefront preview"><div className="max-h-[600px] overflow-y-auto rounded-2xl"><StoreTemplate key={store.theme} store={store} preview/></div></Card>
+
+      <section className="-mx-3 min-w-0 sm:mx-0" aria-label="Live storefront preview">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 px-3 sm:px-0">
+          <h2 className="font-display text-xl">Live storefront preview</h2>
+          <span className="text-xs text-ink/60">Customer view</span>
+        </div>
+        <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-ink/10 shadow-sm">
+          <div className="w-full min-w-0 max-h-[85svh] overflow-y-auto overflow-x-hidden overscroll-y-auto sm:max-h-[850px]" style={{scrollbarWidth:"thin"}}>
+            <StoreTemplate key={store.theme} store={store} preview />
+          </div>
+        </div>
+      </section>
 
       <Card title="Your link">
         <Field label="Store slug">

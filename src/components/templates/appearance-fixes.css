@@ -1,0 +1,241 @@
+html[data-lume-dashboard-theme='dark'] .template-choice {
+  background: #252136;
+  border-color: #48405B;
+  color: #F7F1EA;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-copy {
+  background: #252136;
+  color: #F7F1EA;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-heading h3 {
+  color: #F7F1EA;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-heading > span {
+  background: #39304F;
+  color: #DDD0FF;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-copy > p {
+  color: #D1C8DF;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-copy > small {
+  color: #BDB3CD;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-actions > button:first-child {
+  background: transparent;
+  color: #DDD0FF;
+  border: 1px solid #827394;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-actions > button:first-child:hover {
+  background: #39304F;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-actions > button:last-child {
+  background: #C5B6FF;
+  color: #211934;
+  border-color: transparent;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-actions > button[aria-pressed='true'] {
+  background: #39304F;
+  color: #DDD0FF;
+  border: 1px solid #827394;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-preview-toolbar {
+  background: #252136;
+  color: #F7F1EA;
+  border-color: #48405B;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-preview-toolbar button {
+  background: #39304F;
+  color: #F7F1EA;
+  border-color: #827394;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-preview-toolbar button:first-child {
+  background: #C5B6FF;
+  color: #211934;
+}
+
+html[data-lume-dashboard-theme='dark'] .template-choice-actions button:focus-visible,
+html[data-lume-dashboard-theme='dark'] .template-preview-toolbar button:focus-visible {
+  outline: 2px solid #C5B6FF;
+  outline-offset: 3px;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] {
+  --paper: #261B22;
+  --ink: #F8E8ED;
+  --accent: #E8A9BF;
+  --surface: #382730;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-announcement {
+  background: #482C3B;
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-nav,
+.boutique-coquette[data-storefront-mode='dark'] .detail-nav {
+  background: #261B22;
+  color: #F8E8ED;
+  border-color: #604252;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-hero {
+  background: radial-gradient(ellipse at 22% 30%, #513443 0%, transparent 68%), #261B22;
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-hero h1,
+.boutique-coquette[data-storefront-mode='dark'] .cq-hero-copy > p,
+.boutique-coquette[data-storefront-mode='dark'] .cq-photo-note {
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-kicker {
+  color: #E8A9BF;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-button {
+  background: transparent;
+  color: #F8E8ED;
+  border-color: #C58BA2;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-button:hover {
+  background: #482C3B;
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-contact {
+  background: #E8A9BF;
+  color: #301D28;
+  border-color: transparent;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-shop {
+  background: #261B22;
+  color: #F8E8ED;
+  border-color: #604252;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-shop-heading h2,
+.boutique-coquette[data-storefront-mode='dark'] .cq-product-label h3 {
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-product-label > span:first-child {
+  color: #D9B6C5;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-product-frame,
+.boutique-coquette[data-storefront-mode='dark'] .cq-product-label {
+  background-color: #382730;
+  border-color: #604252;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-search {
+  background: #382730;
+  color: #F8E8ED;
+  border-color: #987286;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-search input {
+  background: transparent;
+  color: #F8E8ED;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-search input::placeholder {
+  color: #D9B6C5;
+  opacity: 1;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-categories button {
+  background: transparent;
+  color: #F8E8ED;
+  border-color: #987286;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-categories button[aria-pressed='true'],
+.boutique-coquette[data-storefront-mode='dark'] .product-order-button {
+  background: #E8A9BF;
+  color: #301D28;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .product-see {
+  color: #E8A9BF;
+  background: #382730;
+  border-color: #987286;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-story,
+.boutique-coquette[data-storefront-mode='dark'] .cq-footer,
+.boutique-coquette[data-storefront-mode='dark'] .cq-detail,
+.boutique-coquette[data-storefront-mode='dark'] .cq-detail-info,
+.boutique-coquette[data-storefront-mode='dark'] .cq-detail-reviews {
+  background: #30212A;
+  color: #F8E8ED;
+  border-color: #604252;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .cq-footer p,
+.boutique-coquette[data-storefront-mode='dark'] .cq-footer .boutique-credit,
+.boutique-coquette[data-storefront-mode='dark'] .boutique-story p,
+.boutique-coquette[data-storefront-mode='dark'] .cq-detail-photo > p {
+  color: #D9B6C5;
+}
+
+.boutique-coquette[data-storefront-mode='dark'] .boutique-story a {
+  color: #E8A9BF;
+}
+
+.boutique[data-storefront-mode] > .boutique-appearance-toggle {
+  display: none !important;
+}
+
+.boutique[data-storefront-mode] {
+  color-scheme: light;
+}
+
+.boutique > .boutique-appearance-toggle {
+  position: relative;
+  inset: auto;
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin: 8px 16px 8px auto;
+  place-items: center;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 50%;
+  box-shadow: none;
+  z-index: 2;
+}
+
+.boutique[data-storefront-mode='dark'] > .boutique-appearance-toggle {
+  color: var(--accent);
+}
+
+@media(max-width:640px) {
+  .boutique > .boutique-appearance-toggle {
+    position: relative;
+    inset: auto;
+    margin: 8px 16px 8px auto;
+  }
+
+  .template-choice-actions > button {
+    min-height: 44px;
+  }
+}

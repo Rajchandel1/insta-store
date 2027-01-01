@@ -15,4 +15,17 @@ export const templateInfo: Record<TemplateId, {
 };
 const legacy: Record<string, TemplateId> = { social: "showroom", ivory: "editorial", noir: "editorial", blossom: "coquette", funk: "pop-club", garden: "botanical", midnight: "editorial", coffee: "scrapbook", balsam: "botanical", lavender: "coquette", velvet: "editorial", kona: "botanical", vintage: "scrapbook" };
 export function resolveTemplate(theme: string): TemplateId { return templateKeys.includes(theme as TemplateId) ? theme as TemplateId : legacy[theme] || "editorial"; }
-export function templatePalette(theme: string) { return themes[resolveTemplate(theme)]; }
+export type StorefrontMode = "light" | "dark";
+const darkPalettes: Record<TemplateId, {bg:string;text:string;accent:string;surface:string}> = {
+    coquette: {bg:"#241920",text:"#F8E7EB",accent:"#E8A9BF",surface:"#392730"},
+    editorial: {bg:"#191817",text:"#F4EDE3",accent:"#D9BB91",surface:"#292623"},
+    scrapbook: {bg:"#252019",text:"#F3E6D1",accent:"#DDB58C",surface:"#393027"},
+    "pop-club": {bg:"#20182F",text:"#FFF0D5",accent:"#FFD36B",surface:"#38274D"},
+    botanical: {bg:"#19251F",text:"#E8EFDF",accent:"#B7D19D",surface:"#293B30"},
+    showroom: {bg:"#171B21",text:"#F1EEE8",accent:"#B9C7D8",surface:"#252C35"}
+};
+export function templatePalette(theme: string, mode: StorefrontMode = "light") {
+    const key = resolveTemplate(theme);
+    const palette = themes[key];
+    return mode === "dark" ? {...palette,...darkPalettes[key]} : palette;
+}
