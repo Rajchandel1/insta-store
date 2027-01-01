@@ -1,4 +1,15 @@
-import {auth} from "@/server/auth/config";
-import {adminOverview} from "@/server/services/admin";
-import {notFound} from "next/navigation";
-export default async function Admin(){const session=await auth();const id=(session?.user as {id?:string}|undefined)?.id;if(!id)notFound();const stats=await adminOverview(id);if(!stats)notFound();return <main className="mx-auto max-w-6xl space-y-6 p-6"><h1 className="font-display text-4xl">Lumé administration</h1><div className="grid grid-cols-2 gap-4 md:grid-cols-4">{Object.entries({Users:stats.users,Stores:stats.stores,Products:stats.products,Orders:stats.orders}).map(([label,value])=><article className="rounded-3xl bg-white p-5 shadow-card" key={label}><p>{label}</p><strong className="text-3xl">{value}</strong></article>)}</div><h2 className="font-display text-2xl">Recent stores</h2><div className="overflow-auto rounded-3xl bg-white p-4"><table className="w-full text-left"><thead><tr><th>Name</th><th>Slug</th><th>Status</th><th>Orders</th></tr></thead><tbody>{stats.recent.map(s=><tr key={s.slug}><td className="py-3">{s.name}</td><td>{s.slug}</td><td>{s.published?'Published':'Draft'}</td><td>{s._count.orders}</td></tr>)}</tbody></table></div></main>;}
+import AdminDashboard from "./AdminDashboard";
+import AdminLogin from "./AdminLogin";
+import { adminSession } from "@/server/auth/admin-session";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage({ searchParams }: { searchParams: Promise<{ section?: string }> }) {
+  const session = await adminSession();
+  if (!session) return <AdminLogin />;
+  const { section } = await searchParams;
+  const initialSection = section === "stores" || section === "products" || section === "orders"
+    ? section
+    : "overview";
+  return <AdminDashboard initialSection={initialSection} />;
+}
